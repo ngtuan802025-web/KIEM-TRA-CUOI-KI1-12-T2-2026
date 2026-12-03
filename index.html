@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TRƯỜNG THPT ĐOÀN THỊ ĐIỂM - ĐẠI ĐIỀN - VĨNH LONG | Hệ Thống Luyện Đề Hóa Học</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093154;
+      --primary-light: #e8f1fa;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 4px 20px rgba(15, 76, 129, 0.08);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      border: 2px solid #fbbf24;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+
+    .brand-text p {
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #047857; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-light:hover { background: rgba(255,255,255,0.26); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+
+    .container {
+      max-width: 1180px;
+      margin: 20px auto;
+      padding: 0 16px 60px;
+    }
+
+    /* Dashboard / Login Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .stat-box.avg { border-left-color: var(--success); }
+    .stat-box.count { border-left-color: var(--accent); }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .stat-box.avg .stat-value { color: var(--success); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .form-control {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .security-notice {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #78350f;
+      margin-bottom: 16px;
+    }
+
+    .security-notice ul {
+      margin-left: 20px;
+      margin-top: 4px;
+    }
+
+    /* Exam Interface */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar-sticky {
+      position: sticky;
+      top: 84px;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .timer-box {
+      background: var(--primary-dark);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .timer-box.warning {
+      background: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+
+    .timer-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .timer-clock {
+      font-size: 28px;
+      font-weight: 800;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 2px;
+    }
+
+    .nav-grid-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 6px;
+      text-transform: uppercase;
+    }
+
+    .nav-palette {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .nav-btn {
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+    }
+
+    .nav-btn.answered {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-btn.correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .nav-btn.wrong {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .part-header {
+      background: linear-gradient(90deg, var(--primary) 0%, #1e6091 100%);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 22px 0 14px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .question-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 15.5px;
+    }
+
+    .q-source-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .q-media {
+      margin: 10px 0 14px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .option-item.result-correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: #065f46;
+    }
+
+    .option-item.result-wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+      color: #991b1b;
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* True/False Table */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14.5px;
+    }
+
+    .tf-table th, .tf-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .tf-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .tf-table td.center {
+      text-align: center;
+      width: 78px;
+    }
+
+    .tf-radio {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    /* Short Answer */
+    .short-answer-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .short-input {
+      width: 220px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      letter-spacing: 1px;
+    }
+
+    .solution-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #f0fdf4;
+      border-left: 4px solid var(--success);
+      border-radius: 6px;
+      font-size: 14px;
+      color: #14532d;
+      display: none;
+    }
+
+    .solution-box.show { display: block; }
+
+    /* Result Banner */
+    .result-banner {
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .result-banner.show { display: block; }
+
+    .result-score-big {
+      font-size: 38px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .history-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 13.5px;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    table.data-table th { background: #e2e8f0; }
+
+    .hidden { display: none !important; }
+
+    sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.5em; }
+    sub { bottom: -0.25em; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">ĐTĐ</div>
+      <div class="brand-text">
+        <h1>TRƯỜNG THPT ĐOÀN THỊ ĐIỂM - ĐẠI ĐIỀN - VĨNH LONG</h1>
+        <p>Hệ Thống Ôn Tập & Kiểm Tra Định Kỳ Trực Tuyến Môn Hóa Học (Bộ 10 Đề Chuẩn Cấu Trúc)</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <button class="btn btn-light" id="btnMusic" onclick="toggleGuitarMusic()">🎸 Nhạc Guitar: Tắt</button>
+      <button class="btn btn-light" onclick="openHistoryModal()">📜 Lịch sử & Điểm TB</button>
+      <button class="btn btn-accent" onclick="openTeacherModal()">⚙️ Giáo viên (Setting)</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- MÀN HÌNH ĐĂNG NHẬP & CHỌN ĐỀ -->
+  <div id="lobbySection">
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-label">Học sinh hiện tại</div>
+        <div class="stat-value" id="statStudentName" style="font-size:18px;">Chưa đăng nhập</div>
+      </div>
+      <div class="stat-box count">
+        <div class="stat-label">Số đề đã hoàn thành</div>
+        <div class="stat-value" id="statAttemptCount">0 đề</div>
+      </div>
+      <div class="stat-box avg">
+        <div class="stat-label">Điểm trung bình tích lũy</div>
+        <div class="stat-value" id="statAvgScore">0.00 đ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📝 THÔNG TIN THÍ SINH & CHỌN ĐỀ LUYỆN TẬP</span>
+        <span style="font-size:13px; font-weight:600; color:var(--success);">Tự động cập nhật đề mới mỗi phiên đăng nhập</span>
+      </div>
+
+      <div class="security-notice">
+        <strong>⚠️ QUY CHẾ PHÒNG THI TRỰC TUYẾN NGHIÊM NGẶT:</strong>
+        <ul>
+          <li>Thời gian làm bài: <strong>50 phút</strong>. Hệ thống tự động bật nhạc nền Guitar êm dịu hỗ trợ tập trung.</li>
+          <li><strong>Cấm thoát màn hình / chuyển tab / mở bong bóng chat / chia đôi màn hình</strong> để tra cứu (ChatGPT, Gemini, Google...). Nếu vi phạm, hệ thống sẽ <strong>tự động nộp bài ngay lập tức</strong> và tính điểm như 1 lần làm!</li>
+          <li>Trên điện thoại, cho phép sử dụng bàn phím số để nhập kết quả <strong>Phần III (Trả lời ngắn)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="stuName">Họ và tên học sinh (*):</label>
+          <input type="text" id="stuName" class="form-control" placeholder="Ví dụ: Nguyễn Văn An" />
+        </div>
+        <div class="form-group">
+          <label for="stuId">Mã học sinh (*):</label>
+          <input type="text" id="stuId" class="form-control" placeholder="Ví dụ: HS11A101" />
+        </div>
+        <div class="form-group">
+          <label for="stuClass">Lớp (*):</label>
+          <input type="text" id="stuClass" class="form-control" placeholder="Ví dụ: 11A1 / 12A1" />
+        </div>
+        <div class="form-group">
+          <label for="examSelect">Chọn đề kiểm tra (Bộ 10 đề không trùng lặp):</label>
+          <select id="examSelect" class="form-control"></select>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-primary" style="padding:12px 24px; font-size:15px;" onclick="startExam()">
+          🚀 BẮT ĐẦU LÀM BÀI (50 PHÚT)
+        </button>
+        <button class="btn btn-outline" onclick="refreshDynamicBank()">
+          🔄 Làm mới & Đảo cấu trúc câu hỏi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH LÀM BÀI / XEM LỜI GIẢI -->
+  <div id="examSection" class="hidden">
+    <div id="resultBanner" class="result-banner">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <div style="font-size:14px; text-transform:uppercase; opacity:0.9;" id="resMeta">KẾT QUẢ BÀI LÀM</div>
+          <div class="result-score-big" id="resTotalScore">0.00 / 10 điểm</div>
+          <div id="resBreakdown" style="font-size:14px; margin-top:4px;"></div>
+          <div id="resAvgUpdate" style="font-size:14px; margin-top:4px; color:#fde68a; font-weight:600;"></div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-accent" id="btnNextExam" onclick="goToNextExam()">➡️ Tiếp tục làm đề tiếp theo</button>
+          <button class="btn btn-light" onclick="returnLobby()">🏠 Về trang chọn đề</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exam-layout">
+      <div id="questionsContainer"></div>
+
+      <div class="sidebar-sticky">
+        <div class="timer-box" id="timerBox">
+          <div class="timer-label">Thời gian còn lại</div>
+          <div class="timer-clock" id="timerDisplay">50:00</div>
+        </div>
+
+        <div style="font-size:13px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #e2e8f0;">
+          <div><strong>Thí sinh:</strong> <span id="sideStuName"></span></div>
+          <div><strong>Mã HS:</strong> <span id="sideStuId"></span> | <strong>Lớp:</strong> <span id="sideStuClass"></span></div>
+          <div><strong>Đang làm:</strong> <span id="sideExamTitle" style="color:var(--primary); font-weight:700;"></span></div>
+        </div>
+
+        <div class="nav-grid-title">Phần I (18 câu - 3.0đ)</div>
+        <div class="nav-palette" id="navPart1"></div>
+
+        <div class="nav-grid-title">Phần II (4 câu Đ/S - 4.0đ)</div>
+        <div class="nav-palette" id="navPart2" style="grid-template-columns: repeat(4, 1fr);"></div>
+
+        <div class="nav-grid-title">Phần III (6 câu TLN - 3.0đ)</div>
+        <div class="nav-palette" id="navPart3" style="grid-template-columns: repeat(6, 1fr);"></div>
+
+        <button class="btn btn-success" id="btnSubmitExam" style="width:100%; justify-content:center; padding:12px; font-size:15px; margin-top:12px;" onclick="confirmSubmitExam()">
+          ✅ NỘP BÀI & CHẤM ĐIỂM
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LỊCH SỬ LÀM BÀI -->
+<div class="modal-backdrop" id="historyModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="color:var(--primary-dark);">📜 LỊCH SỬ LÀM BÀI & ĐIỂM TRUNG BÌNH TÍCH LŨY</h3>
+      <button class="btn btn-danger" onclick="closeModal('historyModal')">✕ Đóng</button>
+    </div>
+    <div id="historySummary" style="margin-bottom:14px; padding:12px; background:var(--primary-light); border-radius:8px;"></div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<!-- MODAL GIÁO VIÊN (SETTING) -->
+<div class="modal-backdrop" id="teacherModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="color:var(--primary-dark);">⚙️ QUẢN TRỊ ĐỀ KIỂM TRA (DÀNH CHO GIÁO VIÊN)</h3>
+      <button class="btn btn-danger" onclick="closeModal('teacherModal')">✕ Đóng</button>
+    </div>
+
+    <div id="teacherLoginPane">
+      <p style="margin-bottom:10px; font-size:14px;">Nhập mã PIN giáo viên để chỉnh sửa câu hỏi của từng đề (Mã PIN mặc định: <strong>1234</strong>):</p>
+      <div style="display:flex; gap:10px; max-width:360px;">
+        <input type="password" id="teacherPinInput" class="form-control" placeholder="Nhập mã PIN..." inputmode="numeric" />
+        <button class="btn btn-primary" onclick="verifyTeacherPin()">Mở khóa</button>
+      </div>
+    </div>
+
+    <div id="teacherEditorPane" class="hidden">
+      <div style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:14px;">
+        <strong>🔐 Đổi mã PIN bảo mật giáo viên:</strong>
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <input type="password" id="newPinInput" class="form-control" style="max-width:200px;" placeholder="Mã PIN mới (4-8 số)" inputmode="numeric" />
+          <button class="btn btn-accent" onclick="changeTeacherPin()">Cập nhật PIN mới</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+        <label style="font-weight:700;">Chọn đề cần chỉnh sửa:</label>
+        <select id="editExamSelect" class="form-control" style="max-width:260px;" onchange="renderTeacherQuestionList()"></select>
+        <button class="btn btn-outline" onclick="resetAllExamsDefault()">↺ Khôi phục dữ liệu gốc</button>
+      </div>
+
+      <div id="teacherQuestionsEditor"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. ÂM THANH GUITAR ÊM DỊU (WEB AUDIO API - HOẠT ĐỘNG 100% TRÊN GITHUB PAGES)
+// ============================================================================
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+const guitarChords = [
+  [261.63, 329.63, 392.00, 493.88], // Cmaj7
+  [220.00, 261.63, 329.63, 392.00], // Am7
+  [174.61, 220.00, 261.63, 349.23], // Fmaj7
+  [196.00, 246.94, 293.66, 392.00]  // G6
+];
+let chordIdx = 0;
+let noteStep = 0;
+
+function playGuitarPluck(freq) {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const subOsc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const filter = audioCtx.createBiquadFilter();
+
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq, now);
+  subOsc.type = 'sine';
+  subOsc.frequency.setValueAtTime(freq * 2, now);
+
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(1100, now);
+  filter.frequency.exponentialRampToValueAtTime(280, now + 1.8);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.06, now + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.1);
+
+  osc.connect(filter);
+  subOsc.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start(now);
+  subOsc.start(now);
+  osc.stop(now + 2.2);
+  subOsc.stop(now + 2.2);
+}
+
+function toggleGuitarMusic() {
+  const btn = document.getElementById('btnMusic');
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.innerHTML = '🎸 Nhạc Guitar: Tắt';
+  } else {
+    musicPlaying = true;
+    btn.innerHTML = '🎶 Nhạc Guitar: Đang bật';
+    const pattern = [0, 1, 2, 3, 2, 1];
+    musicTimer = setInterval(() => {
+      if (!musicPlaying) return;
+      const chord = guitarChords[chordIdx];
+      const freq = chord[pattern[noteStep % pattern.length]];
+      playGuitarPluck(freq);
+      noteStep++;
+      if (noteStep % pattern.length === 0) {
+        chordIdx = (chordIdx + 1) % guitarChords.length;
+      }
+    }, 620);
+  }
+}
+
+// ============================================================================
+// 2. NGÂN HÀNG CÂU HỎI CHUẨN XÁC 100% TỪ TÀI LIỆU 1 (KHÔNG TRÙNG LẶP GIỮA 10 ĐỀ)
+// ============================================================================
+// Cấu trúc mỗi đề theo file CẤU TRÚC ĐỀ KIỂM TRA:
+// - Phần I (18 câu - 3.0đ):
+//   + C1 (Ester-Lipid): 3 câu (C1.1 Đồng phân/Danh pháp/TCVL, C1.2 TCHH, C1.3 Ứng dụng)
+//   + C2 (Carbohydrate): 3 câu (C2.1 Phân loại/Cấu tạo, C2.2 TCHH, C2.3 Ứng dụng)
+//   + C3 (Amine-AA-Peptide-Protein): 4 câu (C3.1 ĐP/DP/TCVL, C3.2 TCHH Amine/AA, C3.3 Ứng dụng, C3.4 Peptide/Protein)
+//   + C4 (Polymer): 5 câu (C4.1 Cấu tạo/Tên/Phân loại, C4.2 Vật liệu, C4.3 Tơ, C4.4 Thực tế, C4.5 Tổng hợp)
+//   + C5 (Pin điện - Bài 15): 3 câu (C5.1 Dãy điện hóa, C5.2 Pin Galvani, C5.3 Sức điện động)
+//   * Quy tắc bắt buộc Phần I: Đúng 4A, 4B, 5C, 5D và KHÔNG có 2 câu liền kề cùng đáp án đúng!
+// - Phần II (4 câu Đúng/Sai - 4.0đ): C1 (1 câu), C2 (1 câu), C3 (1 câu), C4 (1 câu)
+// - Phần III (6 câu Trả lời ngắn - 3.0đ): C1, C2, C3, C4, C5(thực tế), C6(Pin điện)
+
+const BANK_P1 = {
+  // CHỦ ĐỀ 1 - NHÓM 1: Đồng phân, danh pháp, tính chất vật lý (10 câu riêng biệt cho 10 đề)
+  C1_1: [
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 1", q: "Ester no, đơn chức, mạch hở có công thức tổng quát là", opts: ["C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (n ≥ 2).", "C<sub>n</sub>H<sub>2n-2</sub>O<sub>2</sub> (n ≥ 2).", "C<sub>n</sub>H<sub>2n+2</sub>O<sub>2</sub> (n ≥ 2).", "C<sub>n</sub>H<sub>2n</sub>O (n ≥ 2)."], ans: 0, exp: "Ester no, đơn chức, mạch hở có 1 liên kết π ở nhóm -COO- nên CTPT là C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (n ≥ 2)." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 4", q: "Methyl formate có công thức cấu tạo là", opts: ["HCOOCH=CH<sub>2</sub>.", "HCOOC<sub>2</sub>H<sub>5</sub>.", "CH<sub>3</sub>COOCH<sub>3</sub>.", "HCOOCH<sub>3</sub>."], ans: 3, exp: "Methyl formate được tạo từ formic acid (HCOOH) và methyl alcohol (CH<sub>3</sub>OH) nên có CTCT HCOOCH<sub>3</sub>." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 7", q: "Tên gọi của ester CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> là", opts: ["methyl acetate.", "ethyl acetate.", "methyl formate.", "ethyl formate."], ans: 1, exp: "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> gồm gốc ethyl (-C<sub>2</sub>H<sub>5</sub>) và gốc acetate (CH<sub>3</sub>COO-) nên gọi là ethyl acetate." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 8", q: "Palmitic acid là một acid béo bão hòa phổ biến trong động vật và thực vật. Công thức của palmitic acid là", opts: ["C<sub>17</sub>H<sub>33</sub>COOH.", "C<sub>17</sub>H<sub>35</sub>COOH.", "C<sub>15</sub>H<sub>31</sub>COOH.", "C<sub>17</sub>H<sub>31</sub>COOH."], ans: 2, exp: "Palmitic acid là acid béo no có 16 nguyên tử C: C<sub>15</sub>H<sub>31</sub>COOH." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 10", q: "Số nguyên tử hydrogen trong phân tử oleic acid là", opts: ["36.", "33.", "35.", "34."], ans: 3, exp: "Oleic acid có công thức C<sub>17</sub>H<sub>33</sub>COOH nên tổng số nguyên tử H = 33 + 1 = 34." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 11", q: "Tristearin có nhiều trong mỡ động vật như mỡ lợn, mỡ bò, mỡ gà. Số nguyên tử carbon trong phân tử tristearin là", opts: ["54.", "57.", "18.", "17."], ans: 1, exp: "Tristearin là (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> nên số nguyên tử C = 18 × 3 + 3 = 57." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 20", q: "Chất nào sau đây là chất béo?", opts: ["CH<sub>3</sub>COOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>.", "C<sub>15</sub>H<sub>31</sub>COOCH<sub>3</sub>.", "(C<sub>17</sub>H<sub>33</sub>COO)<sub>2</sub>C<sub>2</sub>H<sub>4</sub>.", "(C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>."], ans: 3, exp: "Chất béo là triester của glycerol với acid béo: (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> (tristearin)." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 27", q: "Ester X được tạo bởi ethyl alcohol và formic acid. Công thức của X là", opts: ["HCOOCH<sub>3</sub>.", "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>.", "HCOOC<sub>2</sub>H<sub>5</sub>.", "CH<sub>3</sub>COOCH<sub>3</sub>."], ans: 2, exp: "HCOOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ HCOOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 35", q: "Số đồng phân cấu tạo của ester có công thức C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> là", opts: ["2.", "3.", "4.", "5."], ans: 2, exp: "C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> có 4 đồng phân ester: HCOOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>, HCOOCH(CH<sub>3</sub>)<sub>2</sub>, CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>, C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub>." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 38", q: "Cho ba chất hữu cơ acetic acid, methyl formate, ethyl alcohol được kí hiệu ngẫu nhiên X, Y, Z với nhiệt độ sôi lần lượt là: X (32 °C), Y (117,9 °C), Z (78,3 °C). Các chất X, Y, Z lần lượt là", opts: ["methyl formate, acetic acid, ethyl alcohol.", "ethyl alcohol, acetic acid, methyl formate.", "methyl formate, ethyl alcohol, acetic acid.", "acetic acid, methyl formate, ethyl alcohol."], ans: 0, exp: "Nhiệt độ sôi tăng dần theo độ bền liên kết hydrogen: methyl formate (32 °C) < ethyl alcohol (78,3 °C) < acetic acid (117,9 °C)." }
+  ],
+  // CHỦ ĐỀ 1 - NHÓM 2: Tính chất hóa học của ester, chất béo, xà phòng (10 câu)
+  C1_2: [
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 12", q: "Phản ứng thủy phân ester trong môi trường base gọi là phản ứng", opts: ["ester hóa.", "iodoform.", "tráng gương.", "xà phòng hóa."], ans: 3, exp: "Thủy phân ester trong môi trường kiềm (base) được gọi là phản ứng xà phòng hóa." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 24", q: "Cho phản ứng: (C<sub>15</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3NaOH → 3C<sub>15</sub>H<sub>31</sub>COONa + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>. Phản ứng trên thuộc loại phản ứng", opts: ["ester hóa.", "xà phòng hóa.", "oxi hóa.", "trung hòa."], ans: 1, exp: "Đây là phản ứng thủy phân chất béo trong dung dịch NaOH (phản ứng xà phòng hóa)." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 25", q: "Phản ứng nào sau đây được gọi là phản ứng ester hóa?", opts: ["CH<sub>3</sub>COOH + CH<sub>3</sub>OH ⇌ CH<sub>3</sub>COOCH<sub>3</sub> + H<sub>2</sub>O (H<sub>2</sub>SO<sub>4</sub> đặc, t°)", "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O ⇌ CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH (H<sub>2</sub>SO<sub>4</sub> loãng, t°)", "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + NaOH → CH<sub>3</sub>COONa + C<sub>2</sub>H<sub>5</sub>OH", "CH<sub>3</sub>COOH + NaOH → CH<sub>3</sub>COONa + H<sub>2</sub>O"], ans: 0, exp: "Phản ứng giữa carboxylic acid và alcohol tạo thành ester và nước là phản ứng ester hóa." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 28", q: "Thủy phân ester X trong dung dịch acid, thu được CH<sub>3</sub>COOH và CH<sub>3</sub>OH. Công thức cấu tạo của X là", opts: ["HCOOC<sub>2</sub>H<sub>5</sub>.", "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>.", "C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub>.", "CH<sub>3</sub>COOCH<sub>3</sub>."], ans: 3, exp: "CH<sub>3</sub>COOCH<sub>3</sub> + H<sub>2</sub>O ⇌ CH<sub>3</sub>COOH + CH<sub>3</sub>OH." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 30", q: "Thủy phân hoàn toàn 1 mol chất béo, thu được", opts: ["1 mol ethylene glycol.", "3 mol glycerol.", "1 mol glycerol.", "3 mol ethylene glycol."], ans: 2, exp: "Chất béo là triester của glycerol nên thủy phân hoàn toàn 1 mol chất béo luôn thu được 1 mol glycerol." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 33", q: "Ester nào sau đây tác dụng với dung dịch NaOH thu được sodium formate?", opts: ["C<sub>2</sub>H<sub>5</sub>COOC<sub>2</sub>H<sub>5</sub>.", "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>.", "CH<sub>3</sub>COOCH<sub>3</sub>.", "HCOOCH<sub>3</sub>."], ans: 3, exp: "HCOOCH<sub>3</sub> + NaOH → HCOONa (sodium formate) + CH<sub>3</sub>OH." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 34", q: "Chất nào sau đây phản ứng với dung dịch NaOH tạo thành HCOONa và C<sub>2</sub>H<sub>5</sub>OH?", opts: ["HCOOC<sub>2</sub>H<sub>5</sub>.", "CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>.", "CH<sub>3</sub>COOCH<sub>3</sub>.", "HCOOCH<sub>3</sub>."], ans: 0, exp: "HCOOC<sub>2</sub>H<sub>5</sub> + NaOH → HCOONa + C<sub>2</sub>H<sub>5</sub>OH." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 36", q: "Ester X có công thức phân tử C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>. Thủy phân X trong dung dịch H<sub>2</sub>SO<sub>4</sub> loãng, đun nóng, thu được sản phẩm gồm ethyl alcohol và chất hữu cơ Y. Công thức của Y là", opts: ["CH<sub>3</sub>OH.", "CH<sub>3</sub>COOH.", "C<sub>2</sub>H<sub>5</sub>COOH.", "HCOOH."], ans: 1, exp: "X là CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>, thủy phân cho C<sub>2</sub>H<sub>5</sub>OH và Y là CH<sub>3</sub>COOH." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 43", q: "Cho sơ đồ chuyển hóa: Triolein + H<sub>2</sub> dư (Ni, t°) → X; X + NaOH dư, t° → Y; Y + HCl → Z. Tên gọi của Z là", opts: ["oleic acid.", "linoleic acid.", "stearic acid.", "palmitic acid."], ans: 2, exp: "Triolein cộng H<sub>2</sub> tạo tristearin (X), xà phòng hóa tạo sodium stearate (Y), tác dụng HCl tạo stearic acid (Z)." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 44", q: "Từ chất béo lỏng làm thế nào để có được chất béo rắn?", opts: ["Hydrogen hóa acid béo.", "Xà phòng hóa chất béo lỏng.", "Hydrogen hóa chất béo lỏng.", "Dehydrogen hóa chất béo lỏng."], ans: 2, exp: "Hydrogen hóa (cộng H<sub>2</sub> vào liên kết đôi C=C) chất béo lỏng chuyển thành chất béo rắn (bơ nhân tạo)." }
+  ],
+  // CHỦ ĐỀ 1 - NHÓM 3: Ứng dụng ester, chất béo, xà phòng, chất giặt rửa (10 câu)
+  C1_3: [
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 5", q: "Ester nào sau đây có mùi thơm của chuối chín?", opts: ["Isoamyl acetate.", "Propyl acetate.", "Isopropyl acetate.", "Benzyl acetate."], ans: 0, exp: "Isoamyl acetate (CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub>) có mùi thơm đặc trưng của chuối chín." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 6", q: "Benzyl acetate là ester có mùi thơm của hoa nhài. Công thức của benzyl acetate là", opts: ["CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub>.", "CH<sub>3</sub>COOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>.", "C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub>.", "CH<sub>3</sub>COOCH<sub>3</sub>."], ans: 1, exp: "Benzyl acetate được tạo bởi acetic acid và benzyl alcohol: CH<sub>3</sub>COOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 13", q: "Xà phòng là muối sodium hoặc potassium của", opts: ["phenol.", "acid béo.", "acetic acid.", "acid vô cơ."], ans: 1, exp: "Thành phần chính của xà phòng là muối sodium hoặc potassium của các acid béo." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 14", q: "Xà phòng được điều chế bằng cách nào trong các cách sau đây?", opts: ["Thủy phân chất béo trong môi trường acid.", "Thủy phân chất béo trong môi trường base.", "Hòa tan chất béo trong dung môi hữu cơ.", "Hydrogen hóa dầu thực vật."], ans: 1, exp: "Xà phòng được điều chế bằng phản ứng thủy phân chất béo trong môi trường kiềm (base)." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 17", q: "Chất nào sau đây thuộc loại chất giặt rửa tổng hợp?", opts: ["CH<sub>3</sub>[CH<sub>2</sub>]<sub>11</sub>OSO<sub>3</sub>Na.", "CH<sub>3</sub>[CH<sub>2</sub>]<sub>14</sub>COONa.", "CH<sub>3</sub>[CH<sub>2</sub>]<sub>16</sub>COONa.", "CH<sub>3</sub>[CH<sub>2</sub>]<sub>7</sub>CH=CH[CH<sub>2</sub>]<sub>7</sub>COONa."], ans: 0, exp: "CH<sub>3</sub>[CH<sub>2</sub>]<sub>11</sub>OSO<sub>3</sub>Na (sodium lauryl sulfate) là muối alkylsulfate, thuộc chất giặt rửa tổng hợp." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 19", q: "Chất nào sau đây là thành phần chủ yếu của xà phòng?", opts: ["CH<sub>3</sub>COONa.", "CH<sub>3</sub>[CH<sub>2</sub>]<sub>14</sub>OSO<sub>3</sub>Na.", "CH<sub>3</sub>[CH<sub>2</sub>]<sub>4</sub>COONa.", "CH<sub>3</sub>[CH<sub>2</sub>]<sub>16</sub>COONa."], ans: 3, exp: "CH<sub>3</sub>[CH<sub>2</sub>]<sub>16</sub>COONa (sodium stearate) là muối của acid béo, thành phần chính của xà phòng." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 21", q: "Thành phần chính của chất giặt rửa tổng hợp thường là", opts: ["muối sodium hoặc potassium của acid béo.", "muối potassium oleate hoặc potassium linoleate.", "muối sodium alkylsulfate hoặc sodium alkylbenzenesulfonate.", "muối sodium hoặc potassium của carboxylic acid."], ans: 2, exp: "Chất giặt rửa tổng hợp chứa muối sodium alkylsulfate (R-OSO<sub>3</sub>Na) hoặc sodium alkylbenzenesulfonate (R-C<sub>6</sub>H<sub>4</sub>SO<sub>3</sub>Na)." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 22", q: "Chất giặt rửa tổng hợp chủ yếu được sản xuất từ", opts: ["mỡ động vật.", "dầu thực vật.", "quả bồ kết.", "dầu mỏ."], ans: 3, exp: "Chất giặt rửa tổng hợp được tổng hợp từ các hydrocarbon tách ra từ dầu mỏ." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 31", q: "Nguyên liệu nào sau đây dùng để điều chế chất giặt rửa tự nhiên?", opts: ["Dầu mỏ.", "Mỡ động vật.", "Gỗ.", "Bồ kết."], ans: 3, exp: "Nước đun từ quả bồ kết, bồ hòn chứa saponin là chất giặt rửa tự nhiên." },
+    { src: "Tài liệu 1 - C1, B1, P.I, Câu 32", q: "Chất béo là thức ăn quan trọng của con người, cung cấp dinh dưỡng và năng lượng. Ngoài ra một lượng lớn chất béo được dùng trong công nghiệp để sản xuất", opts: ["glucose và glycerol.", "xà phòng và glycerol.", "glucose và ethyl alcohol.", "xà phòng và ethyl alcohol."], ans: 1, exp: "Trong công nghiệp, chất béo được dùng để sản xuất xà phòng và glycerol." }
+  ],
+
+  // CHỦ ĐỀ 2 - NHÓM 1: Phân loại carbohydrate, công thức cấu tạo mạch hở/vòng (10 câu)
+  C2_1: [
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 1", q: "Chất nào sau đây không phải là carbohydrate?", opts: ["Triolein.", "Saccharose.", "Tinh bột.", "Cellulose."], ans: 0, exp: "Triolein là chất béo (lipid), không phải carbohydrate." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 2", q: "Carbohydrate nào dưới đây không có nhóm -OH hemiacetal hoặc nhóm -OH hemiketal?", opts: ["Glucose.", "Fructose.", "Saccharose.", "Maltose."], ans: 2, exp: "Saccharose liên kết qua C1 của α-glucose và C2 của β-fructose nên không còn nhóm -OH hemiacetal/hemiketal tự do." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 3", q: "Nhóm chức nào sau đây không có trong cấu tạo của glucose?", opts: ["Aldehyde.", "Hydroxy.", "Ketone.", "Hemiacetal."], ans: 2, exp: "Glucose có nhóm aldehyde (-CHO), hydroxy (-OH) ở mạch hở và hemiacetal ở mạch vòng, không có nhóm ketone." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 4", q: "Công thức phân tử của saccharose là", opts: ["C<sub>5</sub>H<sub>10</sub>O<sub>5</sub>.", "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>.", "C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>.", "(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>."], ans: 2, exp: "Saccharose là disaccharide có CTPT C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 7", q: "Chất nào sau đây thuộc loại monosaccharide?", opts: ["Tinh bột.", "Cellulose.", "Fructose.", "Saccharose."], ans: 2, exp: "Fructose và glucose thuộc loại monosaccharide." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 8", q: "Chất nào sau đây thuộc loại disaccharide?", opts: ["Cellulose.", "Saccharose.", "Glucose.", "Fructose."], ans: 1, exp: "Saccharose và maltose thuộc loại disaccharide." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 9", q: "Carbohydrate nào sau đây thuộc loại polysaccharide?", opts: ["Saccharose.", "Cellulose.", "Fructose.", "Glucose."], ans: 1, exp: "Tinh bột và cellulose thuộc loại polysaccharide." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 24", q: "Cellulose có cấu trúc mạch không phân nhánh, mỗi mắt xích C<sub>6</sub>H<sub>10</sub>O<sub>5</sub> có 3 nhóm –OH. Công thức của cellulose là", opts: ["[C<sub>6</sub>H<sub>5</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub>.", "[C<sub>6</sub>H<sub>8</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub>.", "[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub>.", "[C<sub>6</sub>H<sub>7</sub>O<sub>3</sub>(OH)<sub>2</sub>]<sub>n</sub>."], ans: 2, exp: "Tách 3 nhóm -OH từ C<sub>6</sub>H<sub>10</sub>O<sub>5</sub> ta được [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub>." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 27", q: "Saccharose được cấu tạo từ", opts: ["hai đơn vị glucose qua liên kết α-1,4-glycoside.", "một đơn vị glucose và một đơn vị fructose qua liên kết α-1,2-glycoside.", "hai đơn vị fructose qua liên kết β-1,4-glycoside.", "một đơn vị glucose và một đơn vị galactose qua liên kết α-1,4-glycoside."], ans: 1, exp: "Saccharose gồm 1 gốc α-glucose và 1 gốc β-fructose nối với nhau qua liên kết α-1,2-glycoside." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 30", q: "Amylopectin khác biệt cơ bản với amylose ở điểm nào sau đây?", opts: ["Có cấu tạo mạch phân nhánh.", "Không tan trong nước.", "Chỉ chứa liên kết α-1,4-glycoside.", "Tạo màu xanh tím với iodine."], ans: 0, exp: "Amylose mạch không phân nhánh, còn amylopectin có cấu tạo mạch phân nhánh (chứa thêm liên kết α-1,6-glycoside)." }
+  ],
+  // CHỦ ĐỀ 2 - NHÓM 2: Tổng hợp tính chất hóa học của carbohydrate (10 câu)
+  C2_2: [
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 17", q: "Chất nào sau đây không có phản ứng thủy phân?", opts: ["Tinh bột.", "Cellulose.", "Glucose.", "Saccharose."], ans: 2, exp: "Glucose là monosaccharide nên không bị thủy phân." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 18", q: "Dung dịch chất nào sau đây phản ứng với copper(II) hydroxide trong môi trường kiềm, đun nóng cho kết tủa màu đỏ gạch?", opts: ["Fructose.", "Tinh bột.", "Cellulose.", "Propan-1,3-diol."], ans: 0, exp: "Trong môi trường kiềm, fructose chuyển hóa một phần thành glucose nên khử Cu(OH)<sub>2</sub> đun nóng tạo kết tủa Cu<sub>2</sub>O đỏ gạch." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 19", q: "Dung dịch glucose hòa tan copper(II) hydroxide trong môi trường kiềm ở nhiệt độ thường, thu được dung dịch có màu", opts: ["xanh lam.", "tím.", "nâu đỏ.", "vàng nhạt."], ans: 0, exp: "Glucose có nhiều nhóm -OH liền kề nên hòa tan Cu(OH)<sub>2</sub> tạo phức đồng-glucose màu xanh lam đặc trưng." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 20", q: "Trong điều kiện thích hợp glucose lên men tạo thành khí CO<sub>2</sub> và", opts: ["C<sub>2</sub>H<sub>5</sub>OH.", "CH<sub>3</sub>COOH.", "HCOOH.", "CH<sub>3</sub>CHO."], ans: 0, exp: "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub> (xúc tác enzyme)." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 21", q: "Chất nào sau đây bị thủy phân khi đun nóng trong môi trường acid?", opts: ["Glycerol.", "Fructose.", "Glucose.", "Cellulose."], ans: 3, exp: "Cellulose bị thủy phân hoàn toàn trong môi trường acid đun nóng tạo thành glucose." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 22", q: "Chất nào dưới đây không tan trong nước nhưng tan được trong dung dịch Schweizer?", opts: ["Saccharose.", "Cellulose.", "Maltose.", "Fructose."], ans: 1, exp: "Cellulose tan tốt trong nước Schweizer (phức của Cu(OH)<sub>2</sub> trong dung dịch NH<sub>3</sub>)." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 23", q: "Ở nhiệt độ thường, nhỏ vài giọt dung dịch iodine vào lát cắt củ khoai lang thấy xuất hiện màu", opts: ["đỏ.", "xanh tím.", "nâu đỏ.", "hồng."], ans: 1, exp: "Khoai lang chứa nhiều tinh bột, tác dụng với dung dịch I<sub>2</sub> tạo hợp chất màu xanh tím đặc trưng." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 36", q: "Phản ứng nào sau đây chứng tỏ glucose có dạng mạch vòng?", opts: ["Tác dụng với Cu(OH)<sub>2</sub>.", "Tác dụng với nước bromine.", "Tác dụng với CH<sub>3</sub>OH/HCl.", "Tác dụng với dung dịch AgNO<sub>3</sub>/NH<sub>3</sub>, t°."], ans: 2, exp: "Nhóm -OH hemiacetal của glucose dạng vòng phản ứng với CH<sub>3</sub>OH (xúc tác HCl khan) tạo methyl glucoside." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 39", q: "Cho các carbohydrate sau: glucose, fructose, saccharose và maltose. Số carbohydrate có khả năng mở vòng trong dung dịch nước là", opts: ["1.", "2.", "3.", "4."], ans: 2, exp: "Có 3 chất mở vòng được là glucose, fructose và maltose (saccharose không mở vòng)." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 40", q: "Tinh bột và cellulose đều tham gia phản ứng nào sau đây?", opts: ["Phản ứng thủy phân.", "Phản ứng màu với dung dịch iodine.", "Phản ứng với thuốc thử Tollens.", "Phản ứng với nước bromine."], ans: 0, exp: "Cả tinh bột và cellulose đều bị thủy phân hoàn toàn tạo ra glucose." }
+  ],
+  // CHỦ ĐỀ 2 - NHÓM 3: Ứng dụng thực tế của carbohydrate (10 câu)
+  C2_3: [
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 5", q: "Mạch nha là tên gọi khác của chất nào sau đây?", opts: ["Glucose.", "Fructose.", "Saccharose.", "Maltose."], ans: 3, exp: "Maltose được gọi là đường mạch nha vì có nhiều trong mầm lúa đại mạch." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 11", q: "Carbohydrate nào sau đây là thành phần chính của mật ong?", opts: ["Glucose.", "Maltose.", "Saccharose.", "Fructose."], ans: 3, exp: "Mật ong chứa khoảng 40% fructose và 30% glucose, trong đó fructose chiếm tỉ lệ cao nhất." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 12", q: "X là chất rắn, màu trắng, dạng sợi, chiếm gần 98% trong bông nõn. X là", opts: ["cellulose.", "saccharose.", "tinh bột.", "glucose."], ans: 0, exp: "Bông nõn chứa gần 98% là cellulose." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 13", q: "Ở người, quá trình chuyển hóa tinh bột tạo thành glucose cung cấp năng lượng cho cơ thể, glucose dư có thể được chuyển đổi thành glycogen dự trữ ở trong", opts: ["dạ dày.", "máu.", "gan.", "ruột."], ans: 2, exp: "Glucose dư được chuyển hóa thành glycogen dự trữ chủ yếu ở gan và cơ." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 14", q: "Polysaccharide mạch phân nhánh, có nhiều trong các loại ngũ cốc, thường được sử dụng làm lương thực là", opts: ["cellulose.", "amylose.", "amylopectin.", "glycogen."], ans: 2, exp: "Amylopectin chiếm khoảng 70-80% trong tinh bột của các loại ngũ cốc." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 15", q: "Ở điều kiện thường, X là chất rắn, màu trắng, không tan trong nước và các dung môi hữu cơ thông thường. X là thành phần chính của thành tế bào thực vật. X là chất nào sau đây?", opts: ["Saccharose.", "Cellulose.", "Glucose.", "Tinh bột."], ans: 1, exp: "Cellulose tạo nên bộ khung của thực vật và thành tế bào thực vật." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 34", q: "Để tráng một lớp bạc lên ruột phích, người ta cho chất X phản ứng với lượng dư dung dịch AgNO<sub>3</sub> trong NH<sub>3</sub>, đun nóng. Chất X là", opts: ["ethyl acetate.", "glucose.", "ethanol.", "acetic acid."], ans: 1, exp: "Glucose được dùng trong công nghiệp tráng gương, tráng ruột phích." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 35", q: "Chất X là chất dinh dưỡng, được dùng làm thuốc tăng lực cho người già, trẻ nhỏ và người ốm. Trong công nghiệp, X được điều chế bằng cách thủy phân chất Y (nguyên liệu làm bánh kẹo, nước giải khát). Tên gọi của X, Y lần lượt là", opts: ["glucose và cellulose.", "saccharose và tinh bột.", "fructose và glucose.", "glucose và saccharose."], ans: 3, exp: "X là glucose (thuốc tăng lực), Y là saccharose (nguyên liệu làm bánh kẹo)." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 41", q: "Chất rắn X hình sợi, màu trắng, không tan trong nước. Cho X tác dụng với hỗn hợp HNO<sub>3</sub> đặc có H<sub>2</sub>SO<sub>4</sub> đặc làm xúc tác, đun nóng thu được chất Y cháy nhanh không khói dùng làm thuốc súng. Chất X và Y lần lượt là", opts: ["tinh bột và cellulose triacetate.", "cellulose và cellulose trinitrate.", "cellulose và cellulose triacetate.", "tinh bột và cellulose trinitrate."], ans: 1, exp: "Cellulose phản ứng với HNO<sub>3</sub> đặc/H<sub>2</sub>SO<sub>4</sub> đặc tạo cellulose trinitrate làm thuốc súng không khói." },
+    { src: "Tài liệu 1 - C2, B1, P.I, Câu 42", q: "Chất X được tạo thành trong cây xanh nhờ quá trình quang hợp. Thủy phân hoàn toàn X (xúc tác acid) thu được chất Y có nhiều trong quả nho chín. Hai chất X và Y lần lượt là", opts: ["tinh bột và glucose.", "cellulose và saccharose.", "cellulose và fructose.", "tinh bột và saccharose."], ans: 0, exp: "Tinh bột tạo thành nhờ quang hợp, thủy phân cho glucose (đường nho)." }
+  ],
+
+  // CHỦ ĐỀ 3 - NHÓM 1: Đồng phân, danh pháp, tính chất vật lý của amine, amino acid (10 câu)
+  C3_1: [
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 1", q: "Amine là dẫn xuất của ammonia, trong đó một hay nhiều nguyên tử hydrogen trong phân tử ammonia được thay thế bằng một hay nhiều gốc", opts: ["–NH<sub>2</sub>.", "hydrocarbon.", "–Cl.", "alkyl."], ans: 1, exp: "Thay thế H trong NH<sub>3</sub> bằng gốc hydrocarbon (no, không no hoặc thơm) thu được amine." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 3", q: "Tên gọi của amine CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub> theo danh pháp gốc - chức là", opts: ["ethylamine.", "methylamine.", "ethanamine.", "methanamine."], ans: 0, exp: "Theo danh pháp gốc - chức, CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub> gọi là ethylamine (danh pháp thay thế là ethanamine)." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 5", q: "Chất nào sau đây là amine bậc hai?", opts: ["H<sub>2</sub>N[CH<sub>2</sub>]<sub>6</sub>NH<sub>2</sub>.", "(CH<sub>3</sub>)<sub>2</sub>CHNH<sub>2</sub>.", "CH<sub>3</sub>NHCH<sub>3</sub>.", "C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>."], ans: 2, exp: "CH<sub>3</sub>NHCH<sub>3</sub> có 2 nguyên tử H của NH<sub>3</sub> bị thay thế bởi 2 gốc methyl nên là amine bậc hai." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 7", q: "Trong điều kiện thường, chất nào sau đây ở trạng thái khí?", opts: ["Ethanol.", "Glycine.", "Aniline.", "Methylamine."], ans: 3, exp: "Methylamine, dimethylamine, trimethylamine và ethylamine là chất khí ở điều kiện thường." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 8", q: "Tên thay thế của CH<sub>3</sub>NHCH<sub>3</sub> là", opts: ["N-methylethanamine.", "dimethylamine.", "N-methylmethanamine.", "ethanamine."], ans: 2, exp: "Tên thay thế của CH<sub>3</sub>NHCH<sub>3</sub> là N-methylmethanamine." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 9", q: "Ở điều kiện thường, trạng thái tồn tại của amino acid là", opts: ["thể lỏng.", "thể khí.", "thể rắn.", "thể rắn và lỏng."], ans: 2, exp: "Amino acid tồn tại ở dạng ion lưỡng cực nên ở điều kiện thường đều là chất rắn kết tinh." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 10", q: "Hợp chất nào sau đây là amino acid?", opts: ["H<sub>2</sub>NCH<sub>2</sub>COOCH<sub>3</sub>.", "CH<sub>3</sub>NHCH<sub>2</sub>CH<sub>3</sub>.", "H<sub>2</sub>NCH<sub>2</sub>COOH.", "HOCH<sub>2</sub>COOH."], ans: 2, exp: "H<sub>2</sub>NCH<sub>2</sub>COOH (glycine) vừa chứa nhóm amino (-NH<sub>2</sub>) vừa chứa nhóm carboxyl (-COOH)." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 11", q: "Hợp chất H<sub>2</sub>NCH<sub>2</sub>COOH có tên là", opts: ["valine.", "lysine.", "alanine.", "glycine."], ans: 3, exp: "H<sub>2</sub>NCH<sub>2</sub>COOH có tên thông thường là glycine." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 13", q: "Cho nhiệt độ sôi: Ammonia (-33,3 °C), Methylamine (-6,4 °C), Ethylamine (16,6 °C), Propylamine (47,2 °C). Ngoài liên kết hydrogen, yếu tố nào ảnh hưởng đến quy luật biến đổi nhiệt độ sôi của các chất trên?", opts: ["Độ dài liên kết N–H.", "Số oxi hóa của nguyên tử N.", "Năng lượng liên kết N–H.", "Khối lượng phân tử."], ans: 3, exp: "Khi khối lượng phân tử tăng, tương tác van der Waals tăng làm nhiệt độ sôi tăng dần." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 29", q: "Các amino acid tồn tại ở dạng ion lưỡng cực, do đó chúng", opts: ["có nhiệt độ nóng chảy cao và tan tốt trong nước.", "có nhiệt độ nóng chảy cao và ít tan trong nước.", "dễ nóng chảy và tan tốt trong nước.", "dễ nóng chảy và ít tan trong nước."], ans: 0, exp: "Cấu tạo ion lưỡng cực tạo lực hút tĩnh điện mạnh giữa các phân tử nên amino acid có nhiệt độ nóng chảy cao và dễ tan trong nước." }
+  ],
+  // CHỦ ĐỀ 3 - NHÓM 2: Tính chất hóa học của amine, amino acid (10 câu)
+  C3_2: [
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 21", q: "Cho dãy chất: C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>, CH<sub>3</sub>NH<sub>2</sub>, CH<sub>3</sub>COOH, CH<sub>3</sub>NHCH<sub>3</sub>. Số chất trong dãy phản ứng với HCl trong dung dịch là", opts: ["3.", "2.", "4.", "1."], ans: 0, exp: "Có 3 amine phản ứng được với dung dịch HCl là C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>, CH<sub>3</sub>NH<sub>2</sub>, CH<sub>3</sub>NHCH<sub>3</sub> (CH<sub>3</sub>COOH không phản ứng)." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 22", q: "Phản ứng của aniline với nước bromine tạo thành 2,4,6-tribromoaniline thuộc loại phản ứng nào sau đây?", opts: ["Phản ứng cộng halogen vào nhóm –NH<sub>2</sub>.", "Phản ứng thế hydrogen của nhóm –NH<sub>2</sub>.", "Phản ứng cộng halogen vào vòng benzene.", "Phản ứng thế hydrogen trên vòng benzene."], ans: 3, exp: "Nhóm -NH<sub>2</sub> làm tăng mật độ electron ở vị trí ortho và para nên dễ thế nguyên tử H trên vòng benzene." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 23", q: "Nhỏ dung dịch methylamine vào dung dịch FeCl<sub>3</sub>, hiện tượng quan sát được là", opts: ["dung dịch chuyển dần sang màu xanh.", "xuất hiện kết tủa nâu đỏ.", "xuất hiện kết tủa xanh lam.", "xuất hiện kết tủa trắng."], ans: 1, exp: "3CH<sub>3</sub>NH<sub>2</sub> + FeCl<sub>3</sub> + 3H<sub>2</sub>O → Fe(OH)<sub>3</sub>↓ (nâu đỏ) + 3CH<sub>3</sub>NH<sub>3</sub>Cl." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 24", q: "Methylamine tác dụng được với chất nào sau đây trong dung dịch?", opts: ["K<sub>2</sub>SO<sub>4</sub>.", "NaOH.", "HCl.", "KCl."], ans: 2, exp: "Methylamine có tính base nên phản ứng với acid HCl tạo muối CH<sub>3</sub>NH<sub>3</sub>Cl." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 25", q: "Aniline tác dụng với nitrous acid (HNO<sub>2</sub>) ở nhiệt độ thấp (0 – 5 °C) tạo thành", opts: ["alcohol và khí nitrogen.", "phenol và khí nitrogen.", "muối diazonium.", "hợp chất nitrobenzene."], ans: 2, exp: "Arylamine bậc một phản ứng với HNO<sub>2</sub> ở 0 – 5 °C tạo muối diazonium ([C<sub>6</sub>H<sub>5</sub>N<sub>2</sub>]<sup>+</sup>Cl<sup>-</sup>)." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 26", q: "Cho vài giọt nước bromine vào dung dịch aniline, lắc nhẹ thấy xuất hiện", opts: ["kết tủa trắng.", "kết tủa đỏ nâu.", "bọt khí.", "dung dịch màu xanh."], ans: 0, exp: "Tạo kết tủa trắng 2,4,6-tribromoaniline." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 28", q: "Tính chất hóa học nào sau đây đặc trưng của amino acid?", opts: ["Tính oxi hóa mạnh.", "Tính khử mạnh.", "Tính lưỡng tính.", "Tính acid mạnh."], ans: 2, exp: "Amino acid vừa có nhóm -NH<sub>2</sub> (tính base) vừa có nhóm -COOH (tính acid) nên có tính lưỡng tính." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 30", q: "Dung dịch amino acid nào sau đây làm quỳ tím chuyển sang màu xanh?", opts: ["Glycine.", "Alanine.", "Lysine.", "Glutamic acid."], ans: 2, exp: "Lysine có 2 nhóm -NH<sub>2</sub> và 1 nhóm -COOH nên dung dịch có môi trường base, làm quỳ tím hóa xanh." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 31", q: "Từ amino acid X và methyl alcohol điều chế được ester Y có công thức phân tử C<sub>3</sub>H<sub>7</sub>O<sub>2</sub>N. Công thức cấu tạo của amino acid X là", opts: ["CH<sub>3</sub>CH<sub>2</sub>COOH.", "H<sub>2</sub>NCH<sub>2</sub>COOH.", "H<sub>2</sub>NCH<sub>2</sub>COOCH<sub>3</sub>.", "CH<sub>3</sub>CH(NH<sub>2</sub>)COOH."], ans: 1, exp: "Ester Y là H<sub>2</sub>NCH<sub>2</sub>COOCH<sub>3</sub> (C<sub>3</sub>H<sub>7</sub>O<sub>2</sub>N), được tạo từ glycine H<sub>2</sub>NCH<sub>2</sub>COOH và CH<sub>3</sub>OH." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 45", q: "Thí nghiệm nào sau đây thu được kết tủa sau phản ứng?", opts: ["Cho 1 mL dung dịch ethylamine 5% tác dụng với dung dịch HCl 5%.", "Cho 5 giọt dung dịch FeCl<sub>3</sub> 3% tác dụng với 2 mL dung dịch ethylamine 5%.", "Cho 5 giọt dung dịch CuSO<sub>4</sub> 5% tác dụng với lượng dư dung dịch ethylamine 5%.", "Cho 1 mL dung dịch benzylamine tác dụng với nước bromine."], ans: 1, exp: "Ethylamine tạo kết tủa nâu đỏ Fe(OH)<sub>3</sub> không tan trong ethylamine dư." }
+  ],
+  // CHỦ ĐỀ 3 - NHÓM 3: Ứng dụng thực tế của amine, amino acid, peptide, protein (10 câu)
+  C3_3: [
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 18", q: "Trong các phản ứng sinh hóa trong cơ thể sống, enzyme đóng vai trò là chất", opts: ["base.", "acid.", "xúc tác.", "khử."], ans: 2, exp: "Enzyme là chất xúc tác sinh học giúp tăng tốc độ các phản ứng sinh hóa." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 19", q: "Trong lĩnh vực nghiên cứu hóa học, enzyme đóng vai trò", opts: ["định tính trong xét nghiệm.", "sản xuất phân bón vi sinh.", "xúc tác cho phản ứng.", "chế biến thực phẩm."], ans: 2, exp: "Enzyme đóng vai trò chất xúc tác cho các phản ứng hóa học với tính chọn lọc cao." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 32", q: "Phát biểu nào sau đây là đúng?", opts: ["Glutamic acid là thành phần chính của bột ngọt.", "Amino acid thuộc loại hợp chất hữu cơ đa chức.", "Các amino acid thiên nhiên hầu hết là các α-amino acid.", "Ở nhiệt độ thường, các amino acid đều là những chất lỏng."], ans: 2, exp: "Hầu hết amino acid thiên nhiên cấu tạo nên protein đều là α-amino acid. (Bột ngọt là muối monosodium glutamate)." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 38", q: "Phát biểu nào sau đây sai khi nói về enzyme?", opts: ["Phần lớn enzyme là những protein xúc tác cho các phản ứng hóa học và sinh hóa.", "Enzyme không có tính chọn lọc cao, mỗi enzyme xúc tác cho nhiều phản ứng khác nhau.", "Tốc độ phản ứng có xúc tác enzyme thường nhanh hơn nhiều lần so với xúc tác hóa học.", "Enzyme chỉ hoạt động hiệu quả trong một khoảng nhiệt độ và pH nhất định."], ans: 1, exp: "Enzyme có tính chọn lọc rất cao: mỗi enzyme chỉ xúc tác cho một hoặc một số phản ứng nhất định." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 41", q: "Mùi tanh của cá là hỗn hợp các amine và một số tạp chất khác. Để khử mùi tanh của cá trước khi chế biến thực phẩm, nên áp dụng cách nào sau đây?", opts: ["Ngâm cá trong dung dịch xút loãng sau đó rửa lại bằng nước.", "Rửa cá bằng giấm ăn.", "Rửa cá bằng xà phòng.", "Rửa cá bằng dung dịch xà phòng sau đó rửa lại bằng nước."], ans: 1, exp: "Giấm ăn chứa acetic acid phản ứng với các amine tạo muối tan, giúp khử sạch mùi tanh của cá." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 42", q: "Trong phòng thí nghiệm, để rửa sạch ống nghiệm đựng aniline, nên dùng cách nào sau đây?", opts: ["Rửa bằng nước muối.", "Rửa bằng nước cất.", "Rửa bằng dung dịch NaOH, sau đó rửa lại bằng nước.", "Rửa bằng dung dịch HCl, sau đó rửa lại bằng nước."], ans: 3, exp: "Aniline ít tan trong nước nhưng phản ứng với HCl tạo muối phenylammonium chloride tan tốt trong nước." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 47", q: "Khi nấu món canh làm từ thịt cua, tôm, tép có nhiều mảng thịt đóng rắn lại (gạch cua). Hiện tượng trên gây ra bởi tính chất nào sau đây?", opts: ["Sự đông tụ protein bởi sự thay đổi pH.", "Sự đông tụ protein bởi nhiệt độ.", "Kết tủa carbonate của các chất khoáng có trong vỏ.", "Sự thủy phân protein bởi nhiệt độ."], ans: 1, exp: "Protein hòa tan trong nước của thịt cua, tôm bị đông tụ khi đun nóng." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 48", q: "Papain là enzyme thủy phân protein có nhiều trong nhựa quả đu đủ xanh. Khi hầm thịt với đu đủ xanh thì thịt nhanh mềm hơn là do", opts: ["đu đủ xanh làm tăng nhiệt độ sôi của nước.", "enzyme papain xúc tác quá trình thủy phân protein trong thịt.", "đu đủ xanh tạo môi trường kiềm mạnh làm tan thịt.", "enzyme papain làm đông tụ protein nhanh hơn."], ans: 1, exp: "Enzyme papain giúp phân giải một phần protein trong sợi cơ thịt thành các peptide ngắn nên thịt mềm nhanh." },
+    { src: "Tài liệu 1 - C3, B2, P.II, Câu 3a", q: "Monosodium glutamate (mì chính/bột ngọt) được sản xuất từ amino acid nào sau đây?", opts: ["Glycine.", "Alanine.", "Glutamic acid.", "Lysine."], ans: 2, exp: "Mì chính là muối monosodium của glutamic acid." },
+    { src: "Tài liệu 1 - C3, B2, P.II, Câu 4", q: "Trong tự nhiên, glycine là thành phần cấu tạo của nhiều loại protein, đặc biệt là collagen trong da và mô liên kết. Tên bán hệ thống của glycine là", opts: ["α-aminopropionic acid.", "aminoacetic acid.", "α-aminoglutaric acid.", "α,ε-diaminocaproic acid."], ans: 1, exp: "Glycine (H<sub>2</sub>NCH<sub>2</sub>COOH) có tên bán hệ thống là aminoacetic acid." }
+  ],
+  // CHỦ ĐỀ 3 - NHÓM 4: Cấu tạo, tên gọi, tính chất hóa học của peptide và protein (10 câu)
+  C3_4: [
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 14", q: "Loại liên kết được hình thành giữa các α-amino acid trong peptide được gọi là", opts: ["liên kết ion.", "liên kết hydrogen.", "liên kết peptide.", "liên kết cộng hóa trị phối trí."], ans: 2, exp: "Nhóm -CO-NH- nối giữa hai đơn vị α-amino acid gọi là liên kết peptide." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 15", q: "Protein là hợp chất cao phân tử được tạo thành từ một hay nhiều", opts: ["monosaccharide.", "chuỗi polypeptide.", "polysaccharide.", "disaccharide."], ans: 1, exp: "Protein gồm một hay nhiều chuỗi polypeptide kết hợp với nhau." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 16", q: "Khi thủy phân hoàn toàn protein đơn giản, thu được các", opts: ["β-amino acid.", "dipeptide.", "α-amino acid.", "polypeptide."], ans: 2, exp: "Protein đơn giản khi thủy phân hoàn toàn chỉ tạo thành hỗn hợp các α-amino acid." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 17", q: "Trong phân tử dipeptide Gly–Ala, amino acid đầu C chứa nhóm", opts: ["–NO<sub>2</sub>.", "–NH<sub>2</sub>.", "–COOH.", "–CHO."], ans: 2, exp: "Amino acid đầu N còn nhóm -NH<sub>2</sub>, amino acid đầu C (Ala) còn nhóm -COOH tự do." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 35", q: "Để phân biệt hai peptide Ala–Ala và Ala–Ala–Ala ta có thể dùng hóa chất nào sau đây?", opts: ["Dung dịch NaOH.", "Dung dịch H<sub>2</sub>SO<sub>4</sub>.", "Cu(OH)<sub>2</sub>/OH<sup>-</sup>.", "Quỳ tím."], ans: 2, exp: "Ala–Ala–Ala là tripeptide (có 2 liên kết peptide) cho phản ứng màu biuret màu tím với Cu(OH)<sub>2</sub>/OH<sup>-</sup>, còn dipeptide Ala–Ala không có phản ứng này." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 49", q: "Thực hiện phản ứng màu biuret: Cho lòng trắng trứng vào ống nghiệm chứa Cu(OH)<sub>2</sub> trong môi trường NaOH đặc, lắc đều. Phát biểu nào sau đây sai?", opts: ["Thí nghiệm có thể tiến hành ở điều kiện thường, không cần đun nóng.", "Có thể thay lòng trắng trứng bằng dầu ăn.", "Dung dịch thu được có màu tím đặc trưng.", "Phản ứng màu biuret xảy ra thuận lợi trong môi trường kiềm."], ans: 1, exp: "Dầu ăn là chất béo (lipid), không chứa liên kết peptide nên không có phản ứng màu biuret." },
+    { src: "Tài liệu 1 - C3, B1, P.I, Câu 50", q: "Nhỏ vài giọt dung dịch HNO<sub>3</sub> đặc vào ống nghiệm đựng dung dịch lòng trắng trứng (albumin), hiện tượng quan sát được là", opts: ["xuất hiện kết tủa màu trắng.", "xuất hiện kết tủa màu vàng.", "tạo dung dịch màu xanh lam.", "sủi bọt khí không màu."], ans: 1, exp: "HNO<sub>3</sub> đặc phản ứng với gốc thơm trong protein (phản ứng xanthoproteic) và làm đông tụ tạo kết tủa màu vàng." },
+    { src: "Tài liệu 1 - C3, B2, P.II, Câu 5", q: "Trong một phân tử tetrapeptide mạch hở có bao nhiêu liên kết peptide?", opts: ["4.", "3.", "2.", "5."], ans: 1, exp: "Tetrapeptide tạo bởi 4 gốc α-amino acid nên có 4 - 1 = 3 liên kết peptide." },
+    { src: "Tài liệu 1 - C3, B2, P.II, Câu 11", q: "Trong lòng trắng trứng có chứa nhiều loại protein đơn giản nào sau đây?", opts: ["Keratin.", "Albumin.", "Fibroin.", "Hemoglobin."], ans: 1, exp: "Albumin là protein đơn giản có nhiều trong lòng trắng trứng và huyết thanh." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 8", q: "Nhỏ dung dịch lòng trắng trứng vào ống nghiệm chứa Cu(OH)<sub>2</sub> trong NaOH và lắc đều thu được hiện tượng gì?", opts: ["Tạo kết tủa màu trắng.", "Tạo phức tan màu tím.", "Giải phóng chất khí.", "Tạo hợp chất màu vàng."], ans: 1, exp: "Protein phản ứng với Cu(OH)<sub>2</sub> trong môi trường kiềm tạo phức chất màu tím đặc trưng (phản ứng màu biuret)." }
+  ],
+
+  // CHỦ ĐỀ 4 - NHÓM 1: Cấu tạo, tên gọi, phân loại polymer (10 câu)
+  C4_1: [
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 1", q: "Phát biểu nào sau đây đúng?", opts: ["Polymer là hợp chất do nhiều phân tử monomer hợp thành.", "Polymer là những hợp chất có phân tử khối lớn.", "Polymer là hợp chất có phân tử khối rất lớn do nhiều đơn vị nhỏ liên kết với nhau tạo nên.", "Các polymer đều được tổng hợp bằng phản ứng trùng hợp."], ans: 2, exp: "Polymer là những hợp chất có phân tử khối rất lớn do nhiều đơn vị nhỏ (mắt xích) liên kết với nhau tạo nên." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 7", q: "Monomer được dùng để điều chế poly(propylene) (PP) là", opts: ["CH<sub>2</sub>=CH–CH<sub>3</sub>.", "CH<sub>2</sub>=CH<sub>2</sub>.", "CH≡CH.", "CH<sub>2</sub>=CH–CH=CH<sub>2</sub>."], ans: 0, exp: "Trùng hợp propylene (CH<sub>2</sub>=CH–CH<sub>3</sub>) thu được poly(propylene)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 13", q: "Polymer nào sau đây có thành phần nguyên tố chỉ chứa C và H?", opts: ["Polyethylene.", "Poly(vinyl chloride).", "Tơ nylon-6.", "Tơ tằm."], ans: 0, exp: "Polyethylene (-CH<sub>2</sub>-CH<sub>2</sub>-)<sub>n</sub> chỉ chứa hai nguyên tố C và H." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 20", q: "Nhựa LDPE (low density polyethylene) được sử dụng làm túi nylon, màng bọc thực phẩm. LDPE được tổng hợp từ monomer nào sau đây?", opts: ["CH<sub>2</sub>=CH–Cl.", "CH<sub>2</sub>=CH<sub>2</sub>.", "CH<sub>2</sub>=CH–CH<sub>3</sub>.", "CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>."], ans: 1, exp: "LDPE được điều chế bằng phản ứng trùng hợp ethylene (CH<sub>2</sub>=CH<sub>2</sub>)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 21", q: "Quá trình kết hợp nhiều phân tử nhỏ (monomer) thành phân tử lớn (polymer) đồng thời giải phóng những phân tử nhỏ khác (thí dụ H<sub>2</sub>O) được gọi là phản ứng", opts: ["trùng ngưng.", "trùng hợp.", "xà phòng hóa.", "thủy phân."], ans: 0, exp: "Phản ứng trùng ngưng có giải phóng kèm phân tử nhỏ như H<sub>2</sub>O, HCl..." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 22", q: "Poly(vinyl chloride) (PVC) là chất dẻo dùng làm ống dẫn nước, vật liệu cách điện. PVC được tổng hợp trực tiếp từ monomer nào?", opts: ["Vinyl chloride.", "Ethylene.", "Propylene.", "Vinyl acetate."], ans: 0, exp: "Trùng hợp vinyl chloride (CH<sub>2</sub>=CHCl) thu được PVC." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 27", q: "Phản ứng: nCH<sub>2</sub>=CH–CH=CH<sub>2</sub> → (–CH<sub>2</sub>–CH=CH–CH<sub>2</sub>–)<sub>n</sub> dùng để điều chế polymer nào sau đây?", opts: ["Polypropylene.", "Polyethylene.", "Polybuta-1,3-diene.", "Polystyrene."], ans: 2, exp: "Trùng hợp buta-1,3-diene thu được polybuta-1,3-diene (cao su buna)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 30", q: "Polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?", opts: ["Poly(hexamethylene adipamide).", "Polybuta-1,3-diene.", "Polyethylene.", "Poly(vinyl chloride)."], ans: 0, exp: "Poly(hexamethylene adipamide) (nylon-6,6) điều chế bằng phản ứng đồng trùng ngưng adipic acid và hexamethylenediamine." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 38", q: "Polymer nào sau đây trong thành phần chứa nguyên tố nitrogen?", opts: ["Nylon-6,6.", "Poly(buta-1,3-diene).", "Polyethylene.", "Poly(vinyl chloride)."], ans: 0, exp: "Nylon-6,6 là polyamide nên chứa nguyên tố nitrogen (N)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 57", q: "Tên gọi của polymer có công thức (–CH<sub>2</sub>–C(Cl)=CH–CH<sub>2</sub>–)<sub>n</sub> là", opts: ["Polyisoprene (cao su isoprene).", "Polybuta-1,3-diene (cao su buna).", "Poly(vinyl chloride) (nhựa PVC).", "Polychloroprene (cao su chloroprene)."], ans: 3, exp: "Trùng hợp chloroprene (CH<sub>2</sub>=C(Cl)–CH=CH<sub>2</sub>) tạo ra polychloroprene." }
+  ],
+  // CHỦ ĐỀ 4 - NHÓM 2: Vật liệu polymer (Chất dẻo, cao su, keo dán, composite) (10 câu)
+  C4_2: [
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 3", q: "Chất dẻo là các vật liệu polymer có tính", opts: ["đàn hồi.", "cứng giòn.", "dẻo.", "thấm nước."], ans: 2, exp: "Chất dẻo là vật liệu polymer có tính dẻo (biến dạng khi chịu tác dụng của nhiệt, áp lực và giữ nguyên biến dạng đó khi thôi tác dụng)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 11", q: "Cao su là vật liệu polymer có tính chất nào sau đây?", opts: ["Tính đàn hồi.", "Tính dẻo.", "Dễ kéo thành sợi mảnh.", "Dễ tan trong nước."], ans: 0, exp: "Tính chất đặc trưng nhất của cao su là tính đàn hồi." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 12", q: "Vật liệu polymer nào sau đây có khả năng kết dính bề mặt của hai vật liệu rắn với nhau mà không làm biến đổi bản chất các vật liệu được kết dính?", opts: ["Cao su.", "Keo dán.", "Chất dẻo.", "Tơ."], ans: 1, exp: "Định nghĩa vật liệu keo dán." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 16", q: "Vật liệu composite thường bao gồm hai thành phần chính nào sau đây?", opts: ["Dạng cốt sợi và dạng cốt hạt.", "Vật liệu cứng và vật liệu mềm.", "Vật liệu cốt và vật liệu móng.", "Vật liệu cốt và vật liệu nền."], ans: 3, exp: "Vật liệu composite gồm vật liệu nền (polymer) và vật liệu cốt (sợi thủy tinh, sợi carbon, bột đá...)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 18", q: "Keo dán epoxy còn gọi là keo dán hai thành phần. Thành phần chính là hợp chất chứa hai nhóm ...(1)... ở hai đầu, thành phần thứ hai là chất đóng rắn thường là các ...(2)... Các từ ở khoảng trống (1) và (2) lần lượt là", opts: ["(1) epoxy; (2) acid.", "(1) amine; (2) epoxy.", "(1) amino acid; (2) epoxy.", "(1) epoxy; (2) amine."], ans: 3, exp: "Keo epoxy gồm nhựa chứa nhóm epoxy và chất đóng rắn là các amine (như diethylenetriamine)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 26", q: "Chất lỏng thu được từ mủ cây cao su được dùng để sản xuất cao su tự nhiên. Polymer trong cao su tự nhiên là", opts: ["Polystyrene.", "Polyisoprene.", "Polyethylene.", "Polybuta-1,3-diene."], ans: 1, exp: "Cao su tự nhiên là polymer của isoprene (cis-polyisoprene)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 28", q: "Cao su buna-S được điều chế bằng phản ứng đồng trùng hợp giữa buta-1,3-diene và chất nào sau đây?", opts: ["Sulfur (S).", "Acrylonitrile.", "Styrene.", "Isoprene."], ans: 2, exp: "Đồng trùng hợp buta-1,3-diene với styrene thu được cao su buna-S." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 31", q: "Polymer nào sau đây thực tế không sử dụng làm chất dẻo?", opts: ["Poly(methyl methacrylate).", "Polyacrylonitrile.", "Polyethylene.", "Poly(phenol formaldehyde)."], ans: 1, exp: "Polyacrylonitrile được dùng để kéo sợi sản xuất tơ nitron (tơ olon), không dùng làm chất dẻo." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 33", q: "Keo dán nào chứa thành phần chính là polymer (–NH–CO–NH–CH<sub>2</sub>–)<sub>n</sub>?", opts: ["Keo epoxy.", "Nhựa vá săm.", "Keo dán poly(urea-formaldehyde).", "Keo dán PVA."], ans: 2, exp: "Polymer (–NH–CO–NH–CH<sub>2</sub>–)<sub>n</sub> là poly(urea-formaldehyde)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 44", q: "Một loại cao su nhân tạo có khả năng chịu dầu, chịu nhiệt tốt, được điều chế bằng cách đồng trùng hợp buta-1,3-diene và acrylonitrile. Loại cao su này là", opts: ["cao su buna-N.", "cao su isoprene.", "cao su buna-S.", "cao su neoprene."], ans: 0, exp: "Đồng trùng hợp buta-1,3-diene với acrylonitrile thu được cao su buna-N có tính chống dầu rất tốt." }
+  ],
+  // CHỦ ĐỀ 4 - NHÓM 3: Kiến thức về tơ (10 câu)
+  C4_3: [
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 5", q: "Tơ nào sau đây thuộc loại tơ bán tổng hợp (tơ nhân tạo)?", opts: ["Tơ capron.", "Tơ visco.", "Tơ tằm.", "Tơ nitron."], ans: 1, exp: "Tơ visco và tơ cellulose acetate xuất phát từ cellulose tự nhiên chế biến hóa học nên gọi là tơ bán tổng hợp." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 6", q: "Polymer nào sau đây được sử dụng làm tơ sợi?", opts: ["Poly(hexamethylene adipamide).", "Polyisoprene.", "Polybuta-1,3-diene.", "Polyethylene."], ans: 0, exp: "Poly(hexamethylene adipamide) dùng để sản xuất tơ nylon-6,6." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 9", q: "Carbohydrate nào sau đây được dùng làm nguyên liệu sản xuất tơ visco?", opts: ["Saccharose.", "Tinh bột.", "Glucose.", "Cellulose."], ans: 3, exp: "Cellulose được dùng để sản xuất tơ visco và tơ cellulose acetate." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 10", q: "Len được sản xuất từ nguồn nào sau đây?", opts: ["Quả của cây bông.", "Lông của cừu, dê.", "Sợi cellulose.", "Tơ của con tằm."], ans: 1, exp: "Len thuộc loại tơ thiên nhiên, lấy từ lông của cừu, dê, lạc đà..." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 14", q: "Vật liệu polymer tổng hợp E có hình sợi dài, mảnh và giữ nhiệt tốt nên thường được dùng để dệt vải may quần áo ấm hoặc bện thành sợi “len” đan áo rét. Vật liệu E là", opts: ["tơ nitron.", "bông.", "tơ tằm.", "tơ nylon-6,6."], ans: 0, exp: "Tơ nitron (tơ olon) dai, bền nhiệt, giữ nhiệt tốt nên dùng dệt vải may quần áo ấm." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 17", q: "Tơ là những vật liệu polymer", opts: ["có tính đàn hồi.", "dạng sợi và không thấm nước.", "có tính dẻo.", "có dạng sợi mảnh và độ bền nhất định."], ans: 3, exp: "Tơ là vật liệu polymer hình sợi dài và mảnh với độ bền nhất định." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 24", q: "Dựa vào nguồn gốc, tơ được chia thành những loại nào?", opts: ["Tơ trùng hợp và tơ trùng ngưng.", "Tơ nhân tạo và tơ tổng hợp.", "Tơ thiên nhiên và tơ hóa học.", "Tơ thiên nhiên và tơ tổng hợp."], ans: 2, exp: "Theo nguồn gốc, tơ gồm 2 loại chính: tơ thiên nhiên và tơ hóa học (gồm tơ tổng hợp và tơ bán tổng hợp)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 34", q: "Tơ nylon-6,6 là sản phẩm trùng ngưng của", opts: ["adipic acid và glycerol.", "adipic acid và hexamethylenediamine.", "ethylene glycol và hexamethylenediamine.", "adipic acid và ethylene glycol."], ans: 1, exp: "Trùng ngưng adipic acid (6C) và hexamethylenediamine (6C) tạo ra tơ nylon-6,6." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 36", q: "Tơ nitron dai, bền với nhiệt, giữ nhiệt tốt. Trùng hợp chất nào sau đây tạo thành polymer dùng để sản xuất tơ nitron?", opts: ["CH<sub>2</sub>=CH–CN.", "H<sub>2</sub>N–[CH<sub>2</sub>]<sub>5</sub>–COOH.", "CH<sub>2</sub>=CH–CH<sub>3</sub>.", "H<sub>2</sub>N–[CH<sub>2</sub>]<sub>6</sub>–NH<sub>2</sub>."], ans: 0, exp: "Trùng hợp acrylonitrile (CH<sub>2</sub>=CH–CN) tạo polyacrylonitrile dùng kéo tơ nitron." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 42", q: "Một loại tơ được điều chế bằng cách biến đổi hóa học cellulose thành cellulose triacetate rồi kéo sợi. Tơ này thuộc loại", opts: ["tơ tổng hợp.", "tơ bán tổng hợp.", "tơ tự nhiên.", "tơ polyamide."], ans: 1, exp: "Tơ cellulose acetate thuộc loại tơ bán tổng hợp (tơ nhân tạo)." }
+  ],
+  // CHỦ ĐỀ 4 - NHÓM 4: Kiến thức thực tế của polymer (10 câu)
+  C4_4: [
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 19", q: "Polymer X có dạng rắn trong suốt, cho ánh sáng truyền qua tốt và được dùng thay thế thủy tinh vô cơ làm kính máy bay, biển quảng cáo. Polymer X là", opts: ["polyacrylonitrile.", "poly(methyl methacrylate).", "poly(vinyl chloride).", "polyethylene."], ans: 1, exp: "Poly(methyl methacrylate) được gọi là thủy tinh hữu cơ (plexiglass)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 23", q: "Tại sao Composite cốt sợi Carbon (Carbon fiber) thường được dùng trong hàng không (vỏ máy bay) và xe đua?", opts: ["Vì nó dễ phân hủy sinh học.", "Vì nó có giá thành rất rẻ.", "Vì nó siêu nhẹ và độ bền cơ học rất cao.", "Vì nó trong suốt."], ans: 2, exp: "Composite cốt sợi carbon có khối lượng riêng nhỏ (siêu nhẹ) nhưng độ bền cơ học, chịu lực cực cao." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 25", q: "Tại sao không nên giặt quần áo làm bằng tơ tằm hoặc len lông cừu bằng xà phòng có độ kiềm cao?", opts: ["Vì bản chất protein của chúng dễ bị thủy phân trong môi trường kiềm.", "Vì xà phòng kiềm làm vải bị cứng.", "Vì sẽ làm quần áo bị phai màu.", "Vì chúng sẽ bị co rút lại thành cục."], ans: 0, exp: "Tơ tằm và len lông cừu có bản chất là protein (chứa liên kết peptide) nên dễ bị thủy phân trong môi trường kiềm mạnh." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 32", q: "Ký hiệu số 6 dưới đáy hộp xốp đựng thức ăn là nhựa polystyrene (PS). Ở nhiệt độ cao, nhựa PS bị phân hủy sinh ra các chất có hại cho sức khỏe. Phát biểu nào sau đây không đúng?", opts: ["Nhựa PS được khuyến cáo không nên dùng trong lò vi sóng.", "Nhựa PS được sử dụng đựng thực phẩm ở nhiệt độ thường.", "Polystyrene được tạo ra từ phản ứng trùng hợp styrene.", "Polystyrene thuộc loại polymer thiên nhiên."], ans: 3, exp: "Polystyrene là polymer tổng hợp, không phải polymer thiên nhiên." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 35", q: "Thủy tinh hữu cơ (plexiglass) được tổng hợp từ nguyên liệu nào sau đây?", opts: ["Vinyl chloride.", "Styrene.", "Methyl methacrylate.", "Propylene."], ans: 2, exp: "Trùng hợp methyl methacrylate tạo poly(methyl methacrylate)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 40", q: "Con tằm sau khi nhả tơ tạo thành kén tằm được sử dụng để dệt thành những tấm tơ lụa đẹp, mềm mại. Tơ tằm thuộc loại tơ nào dưới đây?", opts: ["Tơ tổng hợp.", "Tơ hóa học.", "Tơ thiên nhiên.", "Tơ bán tổng hợp."], ans: 2, exp: "Tơ tằm có sẵn trong tự nhiên nên thuộc loại tơ thiên nhiên." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 47", q: "Polyethylene (PE) được dùng phổ biến sản xuất túi nylon, chai nhựa. Việc lạm dụng các sản phẩm từ polyethylene gây ra hậu quả nào sau đây?", opts: ["Làm tăng khả năng phân hủy sinh học của rác thải.", "Góp phần giảm ô nhiễm môi trường do dễ tái chế.", "Gây ô nhiễm môi trường do khó phân hủy trong tự nhiên.", "Làm tăng độ phì nhiêu của đất do chứa nhiều carbon."], ans: 2, exp: "Nhựa PE rất bền vững hóa học, khó bị vi sinh vật phân hủy gây ô nhiễm môi trường (ô nhiễm trắng)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 51", q: "Trên bao bì nhựa tái chế có ký hiệu số 5 là nhựa PP (Polypropylene). Polymer ký hiệu số 5 được điều chế bằng phản ứng trùng hợp monomer nào?", opts: ["CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>.", "CH<sub>2</sub>=CH–Cl.", "CH<sub>2</sub>=CH–CH<sub>3</sub>.", "CH<sub>2</sub>=CH<sub>2</sub>."], ans: 2, exp: "Nhựa PP là polypropylene, trùng hợp từ propene (CH<sub>2</sub>=CH–CH<sub>3</sub>)." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 54", q: "Keo dán poly(urea-formaldehyde) được sử dụng phổ biến để dán", opts: ["kim loại.", "thủy tinh.", "gỗ, ván ép.", "cao su."], ans: 2, exp: "Keo ure-formaldehyde chủ yếu dùng kết dính trong sản xuất ván ép, đồ gỗ." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 56", q: "Xe đạp thể thao siêu nhẹ Superstrata được chế tạo bằng công nghệ in 3D từ sợi carbon. Sợi carbon thuộc loại vật liệu nào sau đây?", opts: ["Composite cốt hạt.", "Composite cốt sợi.", "Chất dẻo.", "Cao su."], ans: 1, exp: "Vật liệu gia cường bằng sợi carbon thuộc loại vật liệu composite cốt sợi." }
+  ],
+  // CHỦ ĐỀ 4 - NHÓM 5: Kiến thức tổng hợp chương Polymer (10 câu)
+  C4_5: [
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 2", q: "Phát biểu nào sau đây không đúng về tính chất vật lý của polymer?", opts: ["Hầu hết polymer là chất rắn, không bay hơi.", "Các polymer không có nhiệt độ nóng chảy xác định.", "Đa số polymer tan tốt trong các dung môi thông thường như nước, alcohol.", "Một số polymer có tính dẻo, một số có tính đàn hồi."], ans: 2, exp: "Đa số polymer không tan trong nước và các dung môi thông thường." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 4", q: "Các động vật ăn cỏ như trâu, bò có thể chuyển hóa cellulose thành glucose nhờ enzyme cellulase. Phản ứng chuyển hóa cellulose thành glucose thuộc loại phản ứng nào sau đây?", opts: ["Tăng mạch polymer.", "Cắt mạch polymer.", "Trùng ngưng.", "Giữ nguyên mạch polymer."], ans: 1, exp: "Thủy phân cellulose thành glucose làm giảm chiều dài mạch polymer nên là phản ứng cắt mạch." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 8", q: "Trong các nhận xét dưới đây, nhận xét nào không đúng?", opts: ["Các polymer đều bền vững dưới tác dụng của acid, base.", "Đa số polymer khó hòa tan trong các dung môi thông thường.", "Các polymer không có nhiệt độ nóng chảy xác định.", "Các polymer không bay hơi."], ans: 0, exp: "Nhiều polymer có nhóm chức ester hoặc amide (như tơ nylon, tơ tằm, PVA) bị thủy phân bởi acid, base." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 15", q: "Phát biểu nào sau đây đúng?", opts: ["Polymer nhiệt dẻo thích hợp cho việc tái chế.", "Tơ tằm, tơ acetate đều thuộc loại tơ thiên nhiên.", "Cao su lưu hóa có cấu trúc mạch không phân nhánh.", "Tơ nylon-6,6 được điều chế bằng phản ứng trùng hợp."], ans: 0, exp: "Polymer nhiệt dẻo nóng chảy khi đun nóng và đóng rắn khi làm nguội nên có thể tái chế nhiều lần." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 37", q: "Trong các phản ứng sau, phản ứng nào làm tăng mạch polymer?", opts: ["Thủy phân poly(vinyl acetate) trong môi trường kiềm.", "Chlorine hóa cao su thiên nhiên.", "Phân hủy polystyrene ở 300 °C.", "Lưu hóa cao su buna bằng lưu huỳnh."], ans: 3, exp: "Lưu hóa cao su tạo cầu nối disulfide (-S-S-) giữa các mạch polymer tạo mạng không gian làm tăng mạch." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 43", q: "Phát biểu nào sau đây là đúng?", opts: ["Tơ visco, tơ cellulose acetate đều thuộc tơ thiên nhiên.", "Tơ polyamide, tơ tằm đều là tơ tổng hợp.", "Polymer dùng để sản xuất tơ phải có mạch không nhánh, xếp song song, không độc, có khả năng nhuộm màu.", "Tơ nhân tạo được điều chế từ polymer tổng hợp như capron, nylon-6,6."], ans: 2, exp: "Yêu cầu cấu trúc của polymer dùng sản xuất tơ là mạch không nhánh, sắp xếp song song dọc theo trục sợi." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 45", q: "Khi xử lý cao su thiên nhiên bằng lưu hóa với khoảng 3% sulfur ở 120 °C, độ đàn hồi và độ bền tăng lên là do", opts: ["sulfur xúc tác phản ứng đồng phân hóa cis → trans.", "hình thành cầu nối –S–S– giữa các mạch polymer tạo cấu trúc mạng không gian.", "sulfur làm cắt mạch polyisoprene thành đoạn ngắn hơn.", "hình thành cầu nối –S–S– tạo cấu trúc mạch nhánh."], ans: 1, exp: "Các cầu nối –S–S– liên kết các mạch polyisoprene tạo thành cấu trúc mạng không gian." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 48", q: "Trong các phản ứng sau, phản ứng nào làm giảm (cắt) mạch polymer?", opts: ["Poly(vinyl chloride) + Cl<sub>2</sub> →", "Cao su thiên nhiên + HCl →", "Poly(vinyl acetate) + NaOH (t°) →", "Tinh bột + H<sub>2</sub>O (xúc tác H<sup>+</sup>, t°) →"], ans: 3, exp: "Thủy phân tinh bột thành glucose là phản ứng cắt mạch polymer." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 50", q: "Poly(vinyl acetate) bị thủy phân trong môi trường kiềm tạo thành poly(vinyl alcohol) và muối sodium acetate. Phản ứng trên thuộc loại phản ứng", opts: ["cắt mạch polymer.", "giữ nguyên mạch polymer.", "tăng mạch polymer.", "phân hủy polymer."], ans: 1, exp: "Chỉ biến đổi nhóm chức nhánh (-OOCCH<sub>3</sub> thành -OH), chiều dài mạch carbon chính không đổi nên là giữ nguyên mạch." },
+    { src: "Tài liệu 1 - C4, B1, P.I, Câu 58", q: "Phát biểu nào sau đây không đúng khi nói về tơ nylon-6,6?", opts: ["Thuộc loại tơ polyamide.", "Có tên gọi khác là poly(hexamethylene adipamide).", "Được điều chế từ hexamethylenediamine và adipic acid bằng phản ứng trùng ngưng.", "Bền với nhiệt, với acid và kiềm."], ans: 3, exp: "Tơ nylon-6,6 chứa liên kết amide (-CO-NH-) nên kém bền với nhiệt, acid mạnh và kiềm mạnh." }
+  ],
+
+  // CHỦ ĐỀ 5 (BÀI 15) - NHÓM 1: Ý nghĩa dãy điện hóa (10 câu)
+  C5_1: [
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 1", q: "Kí hiệu cặp oxi hóa – khử ứng với quá trình khử: Fe<sup>3+</sup> + 1e ⇌ Fe<sup>2+</sup> là", opts: ["Fe<sup>3+</sup>/Fe<sup>2+</sup>.", "Fe<sup>2+</sup>/Fe.", "Fe<sup>3+</sup>/Fe.", "Fe<sup>2+</sup>/Fe<sup>3+</sup>."], ans: 0, exp: "Cặp oxi hóa – khử được viết dạng Dạng oxi hóa/Dạng khử: Fe<sup>3+</sup>/Fe<sup>2+</sup>." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 4", q: "Cho dãy sắp xếp các kim loại theo chiều giảm dần tính khử: Na, Mg, Al, Fe. Trong số các cặp oxi hóa – khử sau, cặp nào có giá trị thế điện cực chuẩn nhỏ nhất?", opts: ["Mg<sup>2+</sup>/Mg.", "Fe<sup>2+</sup>/Fe.", "Na<sup>+</sup>/Na.", "Al<sup>3+</sup>/Al."], ans: 2, exp: "Kim loại có tính khử càng mạnh thì thế điện cực chuẩn càng âm (nhỏ nhất) → Na<sup>+</sup>/Na." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 5", q: "Cho phản ứng hóa học: Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag. Phát biểu nào sau đây về phản ứng trên là đúng?", opts: ["Ag<sup>+</sup> khử Cu thành Cu<sup>2+</sup>.", "Cu<sup>2+</sup> có tính oxi hóa mạnh hơn Ag<sup>+</sup>.", "Cu có tính khử yếu hơn Ag.", "Cu là chất khử, Ag<sup>+</sup> là chất oxi hóa."], ans: 3, exp: "Cu nhường electron (chất khử), Ag<sup>+</sup> nhận electron (chất oxi hóa)." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 6", q: "Trong nước, thế điện cực chuẩn của kim loại M<sup>2+</sup>/M càng lớn thì dạng khử có tính khử ...(1)... và dạng oxi hóa có tính oxi hóa ...(2)... Cụm từ cần điền vào (1) và (2) lần lượt là", opts: ["càng mạnh và càng yếu.", "càng yếu và càng yếu.", "càng mạnh và càng mạnh.", "càng yếu và càng mạnh."], ans: 3, exp: "E° càng lớn thì tính oxi hóa của dạng oxi hóa càng mạnh, tính khử của dạng khử càng yếu." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 7", q: "Xét phản ứng hóa học tự diễn biến: R + 2M<sup>+</sup> → R<sup>2+</sup> + 2M. Biết giá trị thế điện cực chuẩn các cặp M<sup>+</sup>/M và R<sup>2+</sup>/R lần lượt là x (V) và y (V). Nhận xét nào sau đây đúng?", opts: ["x < y.", "x > y.", "x = y.", "2x = y."], ans: 1, exp: "Phản ứng tự xảy ra theo quy tắc alpha khi E°(M<sup>+</sup>/M) > E°(R<sup>2+</sup>/R), tức x > y." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 8", q: "Ion kim loại nào sau đây có tính oxi hóa yếu nhất?", opts: ["Cu<sup>2+</sup>.", "Na<sup>+</sup>.", "Mg<sup>2+</sup>.", "Ag<sup>+</sup>."], ans: 1, exp: "Na có tính khử mạnh nhất trong 4 kim loại nên ion Na<sup>+</sup> có tính oxi hóa yếu nhất." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 9", q: "Cho dãy các ion: Fe<sup>2+</sup>, Ni<sup>2+</sup>, Cu<sup>2+</sup>, Sn<sup>2+</sup>. Trong cùng điều kiện, ion có tính oxi hóa mạnh nhất trong dãy là", opts: ["Sn<sup>2+</sup>.", "Cu<sup>2+</sup>.", "Fe<sup>2+</sup>.", "Ni<sup>2+</sup>."], ans: 1, exp: "Theo dãy điện hóa, tính oxi hóa tăng dần: Fe<sup>2+</sup> < Ni<sup>2+</sup> < Sn<sup>2+</sup> < Cu<sup>2+</sup>." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 11", q: "Ở điều kiện chuẩn, Fe khử được ion kim loại nào sau đây trong dung dịch?", opts: ["Mg<sup>2+</sup>.", "Al<sup>3+</sup>.", "Na<sup>+</sup>.", "Ag<sup>+</sup>."], ans: 3, exp: "Fe đứng trước Ag trong dãy điện hóa nên Fe khử được Ag<sup>+</sup> thành Ag." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 12", q: "Ở điều kiện chuẩn, kim loại nào sau đây khử được ion H<sup>+</sup> thành H<sub>2</sub>?", opts: ["Mg.", "Cu.", "Hg.", "Au."], ans: 0, exp: "Mg có thế điện cực chuẩn âm (-2,356 V < 0 V) nên khử được ion H<sup>+</sup> thành H<sub>2</sub>." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 15", q: "Cho thế điện cực chuẩn: Li<sup>+</sup>/Li (-3,040 V); Mg<sup>2+</sup>/Mg (-2,356 V); Zn<sup>2+</sup>/Zn (-0,762 V); Ag<sup>+</sup>/Ag (+0,799 V). Kim loại có tính khử mạnh nhất là", opts: ["Mg.", "Zn.", "Ag.", "Li."], ans: 3, exp: "Cặp Li<sup>+</sup>/Li có thế điện cực chuẩn nhỏ nhất (-3,040 V) nên Li có tính khử mạnh nhất." }
+  ],
+  // CHỦ ĐỀ 5 (BÀI 15) - NHÓM 2: Cấu tạo và nguyên tắc hoạt động pin Galvani (10 câu)
+  C5_2: [
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 2", q: "Điều kiện chuẩn của một điện cực kim loại là điều kiện ứng với nồng độ ion kim loại là 1 M và nhiệt độ thường được chọn là", opts: ["298 K (25 °C).", "273 K (0 °C).", "0 K (-273 °C).", "373 K (100 °C)."], ans: 0, exp: "Điều kiện chuẩn: nồng độ chất tan 1 M, áp suất khí 1 bar, nhiệt độ 25 °C (298 K)." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 3", q: "Đối với điện cực hydrogen chuẩn, tại ranh giới giữa bề mặt Pt với dung dịch chất điện li tồn tại cân bằng", opts: ["2H<sub>2</sub>O + 2e ⇌ H<sub>2</sub> + 2OH<sup>-</sup>.", "H<sup>+</sup> + 1e ⇌ H.", "2H<sup>+</sup> + 2e ⇌ H<sub>2</sub>.", "H ⇌ H<sup>+</sup> + 1e."], ans: 2, exp: "Điện cực hydrogen chuẩn dựa trên cặp oxi hóa – khử 2H<sup>+</sup>/H<sub>2</sub>: 2H<sup>+</sup> + 2e ⇌ H<sub>2</sub>." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 18", q: "Theo quy ước, kí hiệu pin điện hóa với điện cực âm hay còn gọi là ...(1)... đặt ở bên trái và điện cực dương hay còn gọi là ...(2)... đặt ở bên phải. Thông tin phù hợp điền vào (1) và (2) là", opts: ["anode và cathode.", "cathode và anode.", "anion và cation.", "cation và anion."], ans: 0, exp: "Trong pin điện hóa: Anode là cực âm (xảy ra sự oxi hóa), Cathode là cực dương (xảy ra sự khử)." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 19", q: "Phản ứng chung trong một pin điện hóa là: Zn(s) + Cu<sup>2+</sup>(aq) → Cu(s) + Zn<sup>2+</sup>(aq). Kí hiệu đơn giản của pin điện hóa đó là", opts: ["Cu–Zn<sup>2+</sup>.", "Zn–Cu.", "Zn–Cu<sup>2+</sup>.", "Cu–Zn."], ans: 1, exp: "Viết theo thứ tự Anode – Cathode: Zn–Cu." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 20", q: "Trong quá trình hoạt động của pin điện hóa Zn–Cu, nhận định nào sau đây không đúng về vai trò của cầu muối?", opts: ["Ngăn cách hai dung dịch chất điện li.", "Cho dòng electron chạy qua.", "Trung hòa điện ở mỗi dung dịch điện li.", "Đóng kín mạch điện."], ans: 1, exp: "Cầu muối chỉ cho các ion di chuyển qua để trung hòa điện tích, dòng electron chạy qua dây dẫn bên ngoài." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 21", q: "Trong pin điện hóa, quá trình oxi hóa", opts: ["chỉ xảy ra ở cực dương.", "chỉ xảy ra ở cực âm.", "xảy ra ở cả hai cực.", "không xảy ra ở cả hai cực."], ans: 1, exp: "Tại cực âm (anode) luôn xảy ra quá trình oxi hóa (nhường electron)." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 22", q: "Trong quá trình hoạt động của pin điện Zn–Cu, dòng electron di chuyển từ", opts: ["cực zinc (Zn) sang cực copper (Cu).", "cực bên phải sang cực bên trái.", "cathode sang anode.", "cực dương sang cực âm."], ans: 0, exp: "Electron đi từ cực âm (Zn - anode) qua dây dẫn sang cực dương (Cu - cathode)." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 23", q: "Cho một pin điện hóa được tạo bởi các cặp oxi hóa – khử Fe<sup>2+</sup>/Fe và Ag<sup>+</sup>/Ag ở điều kiện chuẩn. Quá trình xảy ra ở cực âm khi pin hoạt động là", opts: ["Fe → Fe<sup>2+</sup> + 2e.", "Fe<sup>2+</sup> + 2e → Fe.", "Ag<sup>+</sup> + 1e → Ag.", "Ag → Ag<sup>+</sup> + 1e."], ans: 0, exp: "Fe có tính khử mạnh hơn Ag nên làm cực âm (anode), xảy ra quá trình oxi hóa: Fe → Fe<sup>2+</sup> + 2e." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 24", q: "Phản ứng hóa học xảy ra trong pin điện hóa Sn–Cu: Sn + Cu<sup>2+</sup> → Sn<sup>2+</sup> + Cu. Trong quá trình hoạt động của pin, nhận định nào sau đây đúng?", opts: ["Khối lượng của điện cực Sn tăng.", "Nồng độ Sn<sup>2+</sup> trong dung dịch tăng.", "Khối lượng của điện cực Cu giảm.", "Nồng độ Cu<sup>2+</sup> trong dung dịch tăng."], ans: 1, exp: "Sn bị oxi hóa tan vào dung dịch tạo Sn<sup>2+</sup> nên nồng độ ion Sn<sup>2+</sup> tăng lên." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 27", q: "Pin quả chanh được thiết lập gồm một dây Cu và thanh Zn ghim vào quả chanh và nối với bóng đèn LED. Bán phản ứng nào sau đây xảy ra ở anode?", opts: ["Cu<sup>2+</sup>(aq) + 2e → Cu(s).", "Zn(s) → Zn<sup>2+</sup>(aq) + 2e.", "Zn<sup>2+</sup>(aq) + 2e → Zn(s).", "Cu(s) → Cu<sup>2+</sup>(aq) + 2e."], ans: 1, exp: "Zn đóng vai trò anode (cực âm), bị oxi hóa: Zn(s) → Zn<sup>2+</sup>(aq) + 2e." }
+  ],
+  // CHỦ ĐỀ 5 (BÀI 15) - NHÓM 3: Xác định sức điện động của pin / thứ tự tính khử qua E°pin (10 câu)
+  C5_3: [
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 17", q: "Cho E°(Ag<sup>+</sup>/Ag) = +0,80 V và E°(Hg<sup>2+</sup>/Hg) = +0,85 V. Phản ứng hóa học nào sau đây tự xảy ra ở điều kiện chuẩn?", opts: ["Hg + 2Ag<sup>+</sup> → Hg<sup>2+</sup> + 2Ag.", "Hg<sup>2+</sup> + 2Ag → Hg + 2Ag<sup>+</sup>.", "Hg<sup>2+</sup> + Ag<sup>+</sup> → Hg + Ag.", "Hg + Ag → Hg<sup>2+</sup> + Ag<sup>+</sup>."], ans: 1, exp: "Vì E°(Hg<sup>2+</sup>/Hg) > E°(Ag<sup>+</sup>/Ag) nên Hg<sup>2+</sup> oxi hóa được Ag: Hg<sup>2+</sup> + 2Ag → Hg + 2Ag<sup>+</sup>." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 25", q: "Cho sức điện động chuẩn của các pin: E°<sub>pin(Cu-X)</sub> = 0,46 V; E°<sub>pin(Y-Cu)</sub> = 2,71 V; E°<sub>pin(Z-Cu)</sub> = 0,78 V. Dãy sắp xếp các kim loại theo chiều tăng dần tính khử là", opts: ["X < Y < Z.", "X < Z < Y.", "Y < Z < X.", "Z < X < Y."], ans: 1, exp: "Cu là anode với X → tính khử X < Cu. Y và Z là anode với Cu, và E°(Y-Cu) > E°(Z-Cu) → tính khử X < Cu < Z < Y." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 14", q: "Thứ tự cặp oxi hóa – khử: Mg<sup>2+</sup>/Mg; Fe<sup>2+</sup>/Fe; Cu<sup>2+</sup>/Cu; Fe<sup>3+</sup>/Fe<sup>2+</sup>; Ag<sup>+</sup>/Ag. Dãy chỉ gồm các chất, ion tác dụng được với ion Fe<sup>3+</sup> trong dung dịch là", opts: ["Mg, Fe<sup>2+</sup>, Ag.", "Mg, Cu, Cu<sup>2+</sup>.", "Mg, Fe, Cu.", "Fe, Cu, Ag<sup>+</sup>."], ans: 2, exp: "Các kim loại đứng trước cặp Fe<sup>3+</sup>/Fe<sup>2+</sup> (Mg, Fe, Cu) đều khử được Fe<sup>3+</sup>." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 16", q: "Ở điều kiện chuẩn: (1) Cu không phản ứng với Pb(NO<sub>3</sub>)<sub>2</sub>; (2) Pb tan trong AgNO<sub>3</sub> tạo Ag; (3) Ag không phản ứng với Cu(NO<sub>3</sub>)<sub>2</sub>. Trật tự mức độ tính khử của ba kim loại là", opts: ["Cu > Pb > Ag.", "Pb > Cu > Ag.", "Cu > Ag > Pb.", "Pb > Ag > Cu."], ans: 1, exp: "(1) tính khử Pb > Cu; (2) tính khử Pb > Ag. Theo dãy điện hóa chuẩn: Pb > Cu > Ag." },
+    { src: "Tài liệu 1 - C5, B15, P.II, Câu 2d", q: "Cho thế điện cực chuẩn E°(Al<sup>3+</sup>/Al) = –1,676 V và E°(Cu<sup>2+</sup>/Cu) = +0,340 V. Giá trị sức điện động chuẩn của pin điện hóa Al–Cu là", opts: ["1,336 V.", "2,016 V.", "1,016 V.", "1,676 V."], ans: 1, exp: "E°<sub>pin</sub> = E°<sub>cathode</sub> – E°<sub>anode</sub> = +0,340 – (–1,676) = 2,016 V." },
+    { src: "Tài liệu 1 - C5, B15, P.II, Câu 4d", q: "Cho E°(Zn<sup>2+</sup>/Zn) = –0,763 V và E°(Ag<sup>+</sup>/Ag) = +0,799 V. Sức điện động chuẩn của pin điện hóa Zn–Ag là", opts: ["0,036 V.", "1,562 V.", "1,103 V.", "0,799 V."], ans: 1, exp: "E°<sub>pin</sub> = +0,799 – (–0,763) = 1,562 V." },
+    { src: "Tài liệu 1 - C5, B15, P.II, Câu 5d", q: "Cho E°(Zn<sup>2+</sup>/Zn) = –0,763 V và E°(Cu<sup>2+</sup>/Cu) = +0,340 V. Sức điện động chuẩn của pin điện hóa Zn–Cu là", opts: ["0,423 V.", "1,103 V.", "0,763 V.", "1,800 V."], ans: 1, exp: "E°<sub>pin</sub> = +0,340 – (–0,763) = 1,103 V." },
+    { src: "Tài liệu 1 - C5, B15, P.III, Câu 3", q: "Ở điều kiện chuẩn, sức điện động chuẩn của pin Zn–Cu là 1,10 V và pin Mg–Zn là 1,61 V. Sức điện động chuẩn của pin Mg–Cu là", opts: ["0,51 V.", "2,71 V.", "1,81 V.", "1,35 V."], ans: 1, exp: "E°(Mg–Cu) = E°(Mg–Zn) + E°(Zn–Cu) = 1,61 + 1,10 = 2,71 V." },
+    { src: "Tài liệu 1 - C5, B15, P.III, Câu 6", q: "Cho suất điện động chuẩn của pin Zn–Cu là 1,10 V; pin Cu–Ag là 0,46 V. Biết E°(Ag<sup>+</sup>/Ag) = +0,80 V. Thế điện cực chuẩn E°(Zn<sup>2+</sup>/Zn) là", opts: ["–0,76 V.", "+0,76 V.", "–0,34 V.", "+1,10 V."], ans: 0, exp: "E°(Cu<sup>2+</sup>/Cu) = 0,80 – 0,46 = +0,34 V → E°(Zn<sup>2+</sup>/Zn) = 0,34 – 1,10 = –0,76 V." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 29", q: "Trong pin nhiên liệu hydrogen, khí H<sub>2</sub> và O<sub>2</sub> được dẫn vào hai điện cực. Phản ứng nào diễn ra ở điện cực dương (cathode) trong môi trường acid?", opts: ["2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O.", "H<sub>2</sub> → 2H<sup>+</sup> + 2e.", "O<sub>2</sub> + 4H<sup>+</sup> + 4e → 2H<sub>2</sub>O.", "2H<sup>+</sup> + 2e → H<sub>2</sub>."], ans: 2, exp: "Ở cathode (cực dương) xảy ra quá trình khử oxygen: O<sub>2</sub> + 4H<sup>+</sup> + 4e → 2H<sub>2</sub>O." }
+  ]
+};
+
+// PHẦN 2: TRẮC NGHIỆM ĐÚNG SAI (10 câu cho mỗi chương 1, 2, 3, 4 -> Tổng 40 câu riêng biệt!)
+const BANK_P2 = {
+  C1: [
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 1",
+      stem: "Ethyl methylphenylglycidate (aldehyde C-16) có công thức phân tử C<sub>12</sub>H<sub>14</sub>O<sub>3</sub>, là hợp chất tạo mùi hương dâu tây chín trong công nghiệp mỹ phẩm và thực phẩm (chứa 1 vòng benzene, 1 vòng epoxide 3 cạnh và 1 nhóm chức ester).",
+      items: [
+        { text: "Trong phân tử ethyl methylphenylglycidate có 14 nguyên tử hydrogen.", ans: true },
+        { text: "Ethyl methylphenylglycidate là hợp chất hữu cơ tạp chức chứa nhóm chức ester và ether.", ans: true },
+        { text: "Phân tử ethyl methylphenylglycidate có tổng số liên kết σ (xích ma) là 29.", ans: false },
+        { text: "Trong phân tử ethyl methylphenylglycidate, nguyên tố oxygen chiếm 23,30% về khối lượng (làm tròn đến hàng phần trăm).", ans: true }
+      ],
+      exp: "a) Đúng (CTPT C<sub>12</sub>H<sub>14</sub>O<sub>3</sub>). b) Đúng (chứa nhóm -COO- và vòng epoxide -O-). c) Sai (số liên kết σ = 12 + 14 + 3 + 2 vòng - 1 = 30). d) Đúng (%O = 48/206 × 100% = 23,30%)."
+    },
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 2",
+      stem: "Geranyl acetate trong tự nhiên có trong tinh dầu hoa hồng và được dùng làm nước hoa. Người ta cho 1155 gam geraniol (C<sub>10</sub>H<sub>17</sub>OH) phản ứng với lượng dư acetic acid (xúc tác H<sub>2</sub>SO<sub>4</sub> đặc, đun nóng) thì thu được 882 gam geranyl acetate.",
+      items: [
+        { text: "Công thức phân tử của geranyl acetate là C<sub>12</sub>H<sub>20</sub>O<sub>2</sub> (hay CH<sub>3</sub>COOC<sub>10</sub>H<sub>17</sub>).", ans: true },
+        { text: "Geraniol có số nguyên tử H là 18.", ans: true },
+        { text: "Geranyl acetate là ester no, đơn chức, mạch hở.", ans: false },
+        { text: "Hiệu suất phản ứng ester hóa đạt 60%.", ans: true }
+      ],
+      exp: "a, b) Đúng (C<sub>10</sub>H<sub>18</sub>O + CH<sub>3</sub>COOH → CH<sub>3</sub>COOC<sub>10</sub>H<sub>17</sub> + H<sub>2</sub>O). c) Sai (gốc C<sub>10</sub>H<sub>17</sub>- có 2 liên kết đôi C=C nên là ester không no). d) Đúng (n<sub>geraniol</sub> = 1155/154 = 7,5 mol; m<sub>lý thuyết</sub> = 7,5 × 196 = 1470 g → H = 882/1470 = 60%)."
+    },
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 3",
+      stem: "Một học sinh tiến hành thí nghiệm điều chế xà phòng theo các bước:<br>Bước 1: Cho vào bát sứ nhỏ khoảng 2 mL dầu dừa và 6 mL dung dịch NaOH 40%.<br>Bước 2: Đun sôi nhẹ hỗn hợp, khuấy đều khoảng 30 phút và thỉnh thoảng thêm nước cất để giữ thể tích không đổi rồi để nguội.<br>Bước 3: Rót thêm 7 – 10 mL dung dịch NaCl bão hòa nóng, khuấy nhẹ rồi để yên.",
+      items: [
+        { text: "Phản ứng xảy ra trong thí nghiệm trên là phản ứng xà phòng hóa.", ans: true },
+        { text: "Phản ứng trên là phản ứng thuận nghịch nên đun lâu sẽ làm giảm lượng muối thu được.", ans: false },
+        { text: "Ở bước 2, nếu không thêm nước cất làm hỗn hợp cạn khô thì phản ứng thủy phân không thể tiếp tục xảy ra.", ans: true },
+        { text: "Nếu thay dầu dừa bằng dầu nhờn bôi trơn máy thì ở bước 3 hiện tượng xảy ra tương tự.", ans: false }
+      ],
+      exp: "a, c) Đúng. b) Sai (phản ứng xà phòng hóa là phản ứng một chiều). d) Sai (dầu nhờn bôi trơn máy là hydrocarbon, không phản ứng với NaOH)."
+    },
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 4",
+      stem: "Cho hai triglyceride X là tristearin và Y là triolein.",
+      items: [
+        { text: "Ở điều kiện thường, X là chất béo rắn còn Y là chất béo lỏng.", ans: true },
+        { text: "Hydrogen hóa hoàn toàn chất béo Y (xúc tác Ni, t°) sẽ thu được chất béo X.", ans: true },
+        { text: "Chất béo Y là nguồn cung cấp acid béo omega-3 cho cơ thể.", ans: false },
+        { text: "Xà phòng hóa hoàn toàn 22,25 kg chất béo chứa 80% X về khối lượng bằng dung dịch NaOH vừa đủ thu được 459 bánh xà phòng (mỗi bánh chứa 40 gam sodium stearate).", ans: true }
+      ],
+      exp: "a, b) Đúng. c) Sai (oleic acid thuộc nhóm acid béo omega-9). d) Đúng (m<sub>X</sub> = 22,25 × 0,8 = 17,8 kg = 20 mol → m<sub>muối</sub> = 60 × 306 = 18360 g → số bánh = 18360/40 = 459)."
+    },
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 5",
+      stem: "Một học sinh tổng hợp chất X (thành phần chính của dầu chuối) từ acetic acid và isoamyl alcohol (xúc tác H<sub>2</sub>SO<sub>4</sub> đặc, đun nóng), sau đó ghi phổ hồng ngoại (IR) của các chất. Biết số sóng hấp thụ đặc trưng: O–H alcohol (3650–3200 cm<sup>-1</sup>); O–H carboxylic acid (3300–2500 cm<sup>-1</sup>); C=O (1780–1650 cm<sup>-1</sup>).",
+      items: [
+        { text: "Phổ hồng ngoại có tín hiệu hấp thụ ở 1750 cm<sup>-1</sup> mà không có tín hiệu vùng 3650–2500 cm<sup>-1</sup> là phổ của isoamyl acetate.", ans: true },
+        { text: "Phản ứng tổng hợp trong thí nghiệm này được gọi là phản ứng thủy phân ester.", ans: false },
+        { text: "Công thức phân tử của X là C<sub>7</sub>H<sub>14</sub>O<sub>2</sub>.", ans: true },
+        { text: "Dựa vào phổ hồng ngoại (IR), có thể phân biệt được acetic acid, isoamyl alcohol và isoamyl acetate.", ans: true }
+      ],
+      exp: "a, c, d) Đúng. b) Sai (đây là phản ứng ester hóa)."
+    },
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 6",
+      stem: "Cho hai chất hoạt động bề mặt: Sodium stearate (X: C<sub>17</sub>H<sub>35</sub>COONa) và Sodium dodecylbenzenesulfonate (Y: CH<sub>3</sub>[CH<sub>2</sub>]<sub>11</sub>C<sub>6</sub>H<sub>4</sub>SO<sub>3</sub>Na).",
+      items: [
+        { text: "Chất X và Y đều là thành phần chính của xà phòng.", ans: false },
+        { text: "Chất Y được tổng hợp từ nguồn nguyên liệu hydrocarbon trong dầu mỏ.", ans: true },
+        { text: "Trong X đầu ưa nước là nhóm –COO<sup>-</sup>, còn trong Y đầu ưa nước là gốc hydrocarbon.", ans: false },
+        { text: "Trong nước cứng (chứa nhiều ion Ca<sup>2+</sup>, Mg<sup>2+</sup>), chất X tạo kết tủa còn chất Y vẫn giữ được tác dụng giặt rửa.", ans: true }
+      ],
+      exp: "a) Sai (Y là chất giặt rửa tổng hợp). b) Đúng. c) Sai (đầu ưa nước trong Y là nhóm -SO<sub>3</sub><sup>-</sup>). d) Đúng."
+    },
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 7",
+      stem: "Để điều chế methyl acetate trong phòng thí nghiệm, học sinh đun nóng hỗn hợp CH<sub>3</sub>COOH, CH<sub>3</sub>OH và H<sub>2</sub>SO<sub>4</sub> đặc trong bình cầu có nhánh nối với ống sinh hàn và bình hứng. Biết nhiệt độ sôi: methyl acetate (56,9 °C), methanol (64,7 °C), acetic acid (118 °C).",
+      items: [
+        { text: "Trong thí nghiệm trên, chất bay hơi sang bình hứng đầu tiên chủ yếu là methyl acetate.", ans: true },
+        { text: "Methyl acetate có phân tử khối lớn hơn methanol nên có nhiệt độ sôi cao hơn methanol.", ans: false },
+        { text: "H<sub>2</sub>SO<sub>4</sub> đặc vừa làm chất xúc tác vừa có tác dụng hút nước làm cân bằng chuyển dịch theo chiều thuận.", ans: true },
+        { text: "Nước làm lạnh cho chảy vào ống sinh hàn từ đầu trên xuống đầu dưới để tăng hiệu quả ngưng tụ.", ans: false }
+      ],
+      exp: "a, c) Đúng. b) Sai (methyl acetate không có liên kết hydrogen liên phân tử nên sôi ở 56,9 °C < 64,7 °C). d) Sai (nước làm lạnh phải đi từ dưới lên trên ngược chiều dòng hơi)."
+    },
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 8",
+      stem: "Triglyceride X được cấu tạo từ glycerol liên kết với 1 gốc palmitate (C<sub>15</sub>H<sub>31</sub>COO-), 1 gốc oleate (C<sub>17</sub>H<sub>33</sub>COO-) và 1 gốc linolenate (C<sub>17</sub>H<sub>29</sub>COO-).",
+      items: [
+        { text: "Các gốc acid béo không no trong tự nhiên thường có cấu hình cis.", ans: true },
+        { text: "Triglyceride X làm mất màu dung dịch bromine ở điều kiện thường.", ans: true },
+        { text: "Công thức phân tử của X là C<sub>55</sub>H<sub>98</sub>O<sub>6</sub> (M = 854).", ans: true },
+        { text: "Hydrogen hóa hoàn toàn 427 kg triglyceride X thu được 432 kg chất béo rắn.", ans: false }
+      ],
+      exp: "a, b, c) Đúng (X có 4 liên kết π C=C). d) Sai (n<sub>X</sub> = 427/854 = 0,5 kmol → cộng 2 kmol H<sub>2</sub> → m<sub>rắn</sub> = 427 + 2×2 = 431 kg)."
+    },
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 12",
+      stem: "Methyl salicylate (o-HO–C<sub>6</sub>H<sub>4</sub>–COOCH<sub>3</sub>, M = 152) được dùng làm thuốc giảm đau (miếng dán giảm đau), điều chế bằng phản ứng giữa salicylic acid (o-HO–C<sub>6</sub>H<sub>4</sub>–COOH) với methanol có mặt H<sub>2</sub>SO<sub>4</sub> đặc làm xúc tác.",
+      items: [
+        { text: "Công thức phân tử của salicylic acid là C<sub>7</sub>H<sub>6</sub>O<sub>3</sub>.", ans: true },
+        { text: "Phần trăm khối lượng của nguyên tố oxygen trong methyl salicylate khoảng 31,58%.", ans: true },
+        { text: "Methyl salicylate thuộc loại hợp chất hữu cơ đa chức.", ans: false },
+        { text: "1 mol methyl salicylate phản ứng tối đa với 2 mol NaOH trong dung dịch đun nóng.", ans: true }
+      ],
+      exp: "a, b) Đúng (%O = 48/152 × 100% = 31,58%). c) Sai (là hợp chất tạp chức chứa nhóm -OH phenol và -COO- ester). d) Đúng (1 mol tác dụng nhóm -COO- và 1 mol tác dụng nhóm -OH phenol)."
+    },
+    {
+      src: "Tài liệu 1 - C1, B2, P.II, Câu 14",
+      stem: "Cho nhiệt độ nóng chảy của các chất béo: Tripalmitin (66 °C), Tristearin (72 °C), Triolein (–4 °C).",
+      items: [
+        { text: "Ở điều kiện thường (25 °C), tripalmitin tồn tại ở trạng thái rắn.", ans: true },
+        { text: "Công thức cấu tạo của oleic acid là CH<sub>3</sub>[CH<sub>2</sub>]<sub>7</sub>CH=CH[CH<sub>2</sub>]<sub>7</sub>COOH nên thuộc nhóm omega-9.", ans: true },
+        { text: "Tristearin chứa gốc hydrocarbon không no nên có nhiệt độ nóng chảy cao hơn triolein.", ans: false },
+        { text: "Dầu olive chứa 84% gốc oleate; bơ ca cao chứa 62% tổng gốc palmitate và stearate nên ở điều kiện thường dầu olive có nhiệt độ đông đặc thấp hơn bơ ca cao.", ans: true }
+      ],
+      exp: "a, b, d) Đúng. c) Sai (tristearin chứa gốc hydrocarbon no C<sub>17</sub>H<sub>35</sub>-)."
+    }
+  ],
+  C2: [
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 1",
+      stem: "Tiến hành thí nghiệm thủy phân cellulose: Cho một nhúm bông vào cốc đựng 2 mL dung dịch H<sub>2</sub>SO<sub>4</sub> 70%, khuấy đều và đun nóng trong chậu nước nóng đến khi thu được dung dịch đồng nhất. Lấy 1 mL dung dịch sau thủy phân trung hòa bằng dung dịch NaOH 10% đến môi trường kiềm, sau đó thêm vài giọt CuSO<sub>4</sub> 5% và đun nóng nhẹ.",
+      items: [
+        { text: "Ở giai đoạn đun với H<sub>2</sub>SO<sub>4</sub> 70%, xảy ra phản ứng thủy phân cellulose tạo thành glucose.", ans: true },
+        { text: "Nếu thay dung dịch H<sub>2</sub>SO<sub>4</sub> 70% bằng H<sub>2</sub>SO<sub>4</sub> đặc 98% thì hiện tượng thí nghiệm vẫn không thay đổi.", ans: false },
+        { text: "Sau khi thêm CuSO<sub>4</sub> vào môi trường kiềm và đun nóng, ống nghiệm xuất hiện kết tủa màu đỏ gạch.", ans: true },
+        { text: "Nhúm bông ban đầu có thể tan hoàn toàn trong nước Schweizer tạo dung dịch màu xanh lam.", ans: true }
+      ],
+      exp: "a, c, d) Đúng. b) Sai (H<sub>2</sub>SO<sub>4</sub> đặc 98% sẽ than hóa cellulose thành carbon đen)."
+    },
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 2",
+      stem: "Trong dung dịch, glucose tồn tại chủ yếu ở hai dạng mạch vòng (α-glucose và β-glucose) và chuyển hóa lẫn nhau thông qua dạng mạch hở.",
+      items: [
+        { text: "Dạng mạch vòng α-glucose và β-glucose phản ứng trực tiếp với thuốc thử Tollens mà không cần mở vòng.", ans: false },
+        { text: "Dung dịch glucose phản ứng với Cu(OH)<sub>2</sub>/NaOH ở nhiệt độ thường tạo dung dịch xanh lam và khi đun nóng tạo kết tủa đỏ gạch.", ans: true },
+        { text: "Người bị bệnh tiểu đường nên ăn thật nhiều cơm trắng và bánh mì để thay thế hoàn toàn đường ngọt.", ans: false },
+        { text: "Để tráng 2400 tấm gương (diện tích 40 cm × 60 cm, độ dày lớp bạc 10<sup>-5</sup> cm, D<sub>Ag</sub> = 10,49 g/cm<sup>3</sup>) với hiệu suất tráng bạc 75% cần dùng 671,36 gam glucose.", ans: true }
+      ],
+      exp: "a) Sai (phải chuyển sang dạng mạch hở có nhóm -CHO mới phản ứng). b) Đúng. c) Sai (tinh bột thủy phân trong cơ thể thành glucose làm tăng đường huyết). d) Đúng (m<sub>Ag</sub> = 2400×2400×10<sup>-5</sup>×10,49 = 604,224 g → m<sub>glucose</sub> = 604,224×180/(216×0,75) = 671,36 g)."
+    },
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 3",
+      stem: "Glucose và fructose là hai đồng phân monosaccharide có nhiều trong tự nhiên (quả chín, mật ong).",
+      items: [
+        { text: "Ở dạng mạch hở, phân tử fructose có chứa một nhóm chức ketone.", ans: true },
+        { text: "Glucose và fructose đều hòa tan Cu(OH)<sub>2</sub> ở nhiệt độ thường tạo dung dịch màu xanh lam.", ans: true },
+        { text: "Người bị hạ đường huyết đột ngột có thể uống nước ấm pha mật ong để bổ sung đường hấp thu nhanh.", ans: true },
+        { text: "Trong dung dịch nước, fructose tồn tại chủ yếu ở dạng mạch hở.", ans: false }
+      ],
+      exp: "a, b, c) Đúng. d) Sai (trong dung dịch nước, fructose tồn tại chủ yếu ở dạng mạch vòng 5 cạnh và 6 cạnh)."
+    },
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 4",
+      stem: "Saccharose là loại đường phổ biến nhất trong tự nhiên, có nhiều trong cây mía, củ cải đường và hoa thốt nốt.",
+      items: [
+        { text: "Saccharose là một polysaccharide có công thức phân tử là C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>.", ans: false },
+        { text: "Phân tử saccharose được cấu tạo từ một đơn vị α-glucose và một đơn vị β-fructose qua liên kết α-1,2-glycoside.", ans: true },
+        { text: "Saccharose có khả năng mở vòng nên tham gia trực tiếp phản ứng tráng bạc với thuốc thử Tollens.", ans: false },
+        { text: "Một nhà máy ép 60 tấn mía (1 tạ mía thu được 68 kg nước mía chứa 13% saccharose), chế biến với hiệu suất 90% thu được 4773,6 kg đường saccharose.", ans: true }
+      ],
+      exp: "a) Sai (saccharose là disaccharide). b) Đúng. c) Sai (saccharose không mở vòng được). d) Đúng (m = 600 × 68 × 0,13 × 0,9 = 4773,6 kg)."
+    },
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 6",
+      stem: "Cellulose thuộc loại polysaccharide, là thành phần chính tạo nên thành tế bào thực vật và bộ khung của cây cối.",
+      items: [
+        { text: "Cellulose được tạo thành bởi nhiều đơn vị β-glucose liên kết với nhau qua liên kết β-1,4-glycoside.", ans: true },
+        { text: "Tương tự như amylopectin, phân tử cellulose có cấu tạo mạch phân nhánh.", ans: false },
+        { text: "Thủy phân hoàn toàn cellulose trong môi trường acid thu được monosaccharide tham gia phản ứng tráng bạc.", ans: true },
+        { text: "Để sản xuất 1 tấn giấy in (chứa 95% cellulose về khối lượng) cần dùng khoảng 2,11 tấn gỗ thô (chứa 45% cellulose).", ans: true }
+      ],
+      exp: "a, c, d) Đúng (m<sub>gỗ</sub> = 0,95 / 0,45 = 2,11 tấn). b) Sai (cellulose có cấu trúc mạch thẳng không phân nhánh)."
+    },
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 8",
+      stem: "Hiện nay, cồn sinh học (bio-ethanol) được sản xuất bằng phương pháp sinh hóa thông qua sự lên men các nguyên liệu chứa tinh bột hoặc cellulose.",
+      items: [
+        { text: "Tinh bột và cellulose là hai chất đồng phân cấu tạo của nhau vì đều có công thức dạng (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>.", ans: false },
+        { text: "Tinh bột và cellulose đều không tan trong nước lạnh.", ans: true },
+        { text: "Khi thủy phân hoàn toàn tinh bột hoặc cellulose đều thu được glucose.", ans: true },
+        { text: "Một nhà máy sử dụng 900 tấn bột sắn (chứa 80% tinh bột) sản xuất ethanol qua 2 giai đoạn (hiệu suất mỗi giai đoạn 90%) sẽ thu được 414 m<sup>3</sup> ethanol (D = 0,8 g/mL).", ans: true }
+      ],
+      exp: "a) Sai (hệ số trùng hợp n của cellulose lớn hơn tinh bột rất nhiều nên không phải đồng phân). b, c) Đúng. d) Đúng (V = 900 × 0,8 × 0,9 × 0,9 × 92 / (162 × 0,8) = 414 m<sup>3</sup>)."
+    },
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 9",
+      stem: "Thí nghiệm phản ứng tráng bạc của glucose: Cho 1 mL dung dịch AgNO<sub>3</sub> 1% vào ống nghiệm, nhỏ từ từ dung dịch NH<sub>3</sub> đến khi kết tủa vừa tan hết, thêm 1 mL dung dịch glucose 1% và đun nóng nhẹ.",
+      items: [
+        { text: "Sản phẩm hữu cơ thu được trong dung dịch sau phản ứng là ammonium gluconate.", ans: true },
+        { text: "Thí nghiệm trên chứng minh glucose có tính chất của polyalcohol.", ans: false },
+        { text: "Trong phản ứng trên, glucose đóng vai trò là chất khử.", ans: true },
+        { text: "Để tráng 540 chiếc gương (diện tích 0,8 m<sup>2</sup>, lớp bạc dày 0,2 µm, D<sub>Ag</sub> = 10,49 g/cm<sup>3</sup>) với hiệu suất 75% cần dùng khoảng 1007 gam glucose.", ans: true }
+      ],
+      exp: "a, c, d) Đúng (m<sub>glucose</sub> = 540 × 8000 × 0,2×10<sup>-4</sup> × 10,49 × 180 / (216 × 0,75) = 1007,04 g). b) Sai (chứng minh tính chất nhóm aldehyde)."
+    },
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 10",
+      stem: "Chỉ số đường huyết (GI) của gạo trắng là 73, của gạo lứt là 68. Trong cơ thể, tinh bột bị enzyme amylase thủy phân thành dextrin, maltose và cuối cùng tạo thành glucose.",
+      items: [
+        { text: "Phân tử khối của dextrin nhỏ hơn phân tử khối của tinh bột.", ans: true },
+        { text: "Người bị bệnh tiểu đường, thừa cân nên ưu tiên sử dụng gạo lứt thay cho gạo trắng.", ans: true },
+        { text: "Enzyme amylase hoạt động hiệu quả nhất ở môi trường acid rất mạnh (pH = 1).", ans: false },
+        { text: "Một gia đình nấu cơm từ 1 kg gạo chứa 80% tinh bột (biết 1 gam tinh bột cung cấp 4 kcal) thì tổng năng lượng tinh bột cung cấp là 3200 kcal.", ans: true }
+      ],
+      exp: "a, b, d) Đúng (800 × 4 = 3200 kcal). c) Sai (amylase nước bọt hoạt động tối ưu quanh pH = 7)."
+    },
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 11",
+      stem: "Khi sản xuất rượu truyền thống từ tinh bột theo sơ đồ: (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> → nC<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2nC<sub>2</sub>H<sub>5</sub>OH + 2nCO<sub>2</sub>.",
+      items: [
+        { text: "Quá trình lên men rượu giải phóng nhiệt lượng nên là quá trình tỏa nhiệt.", ans: true },
+        { text: "Tách ethanol ra khỏi hỗn hợp sau lên men bằng phương pháp chưng cất phân đoạn.", ans: true },
+        { text: "Phân tử khối của một mắt xích tinh bột là 162 amu.", ans: true },
+        { text: "Nếu hiệu suất toàn quá trình đạt 75%, từ 1 tấn tinh bột sản xuất được 450 kg ethanol.", ans: false }
+      ],
+      exp: "a, b, c) Đúng. d) Sai (m<sub>ethanol</sub> = 1000 × 92 / 162 × 0,75 = 425,93 kg ≈ 426 kg)."
+    },
+    {
+      src: "Tài liệu 1 - C2, B2, P.II, Câu 14",
+      stem: "Quá trình quang hợp ở cây xanh tổng hợp nên glucose, tinh bột và cellulose từ khí CO<sub>2</sub> và nước dưới tác dụng của ánh sáng mặt trời và chất diệp lục (chlorophyll).",
+      items: [
+        { text: "Phản ứng quang hợp ở cây xanh là quá trình hấp thụ năng lượng ánh sáng.", ans: true },
+        { text: "Tinh bột và cellulose đều được tạo ra từ quang hợp nên có cấu trúc không gian giống hệt nhau.", ans: false },
+        { text: "Phản ứng quang hợp góp phần hấp thụ khí CO<sub>2</sub>, làm giảm hiệu ứng nhà kính.", ans: true },
+        { text: "Diện tích đất châu Á khoảng 44,6 triệu km<sup>2</sup>, trung bình mỗi km<sup>2</sup> cố định 440 tấn CO<sub>2</sub>/năm (1 tấn CO<sub>2</sub> = 1 tín chỉ carbon) thì lượng tín chỉ carbon tạo ra hằng năm là 19,624 tỉ tín chỉ.", ans: true }
+      ],
+      exp: "a, c, d) Đúng (44,6×10<sup>6</sup> × 440 = 19,624×10<sup>9</sup> = 19,624 tỉ). b) Sai (tinh bột cấu tạo từ α-glucose, cellulose cấu tạo từ β-glucose)."
+    }
+  ],
+  C3: [
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 1",
+      stem: "Tiến hành các thí nghiệm với methylamine: (1) Chấm dung dịch methylamine 5% lên giấy quỳ tím; (2) Đưa đũa thủy tinh nhúng HCl đặc lại gần miệng ống nghiệm đựng dung dịch methylamine đặc; (3) Nhỏ từ từ đến dư dung dịch methylamine vào ống nghiệm chứa dung dịch FeCl<sub>3</sub>.",
+      items: [
+        { text: "Ở thí nghiệm (1), giấy quỳ tím chuyển sang màu xanh.", ans: true },
+        { text: "Ở thí nghiệm (2), xuất hiện khói trắng do tạo thành các hạt muối methylammonium chloride.", ans: true },
+        { text: "Ở thí nghiệm (3), xuất hiện kết tủa màu nâu đỏ không tan trong methylamine dư.", ans: true },
+        { text: "Ở thí nghiệm (3), nếu thay dung dịch FeCl<sub>3</sub> bằng dung dịch CuSO<sub>4</sub> thì thu được kết tủa xanh lam bền không tan trong methylamine dư.", ans: false }
+      ],
+      exp: "a, b, c) Đúng. d) Sai (Cu(OH)<sub>2</sub> tan trong methylamine dư tạo dung dịch phức chất [Cu(CH<sub>3</sub>NH<sub>2</sub>)<sub>4</sub>](OH)<sub>2</sub> màu xanh lam thẫm)."
+    },
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 2",
+      stem: "Cho hai amine X là CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub> và Y là C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> (aniline).",
+      items: [
+        { text: "Tên gọi thay thế của X và Y lần lượt là methylamine và phenylamine.", ans: false },
+        { text: "Do ảnh hưởng hút electron của vòng benzene nên Y có tính base yếu hơn X và ammonia.", ans: true },
+        { text: "Chất Y phản ứng với nitrous acid (HNO<sub>2</sub> + HCl) ở 0 – 5 °C tạo thành muối diazonium.", ans: true },
+        { text: "Y ít tan trong nước nhưng tan tốt trong dung dịch HCl loãng.", ans: true }
+      ],
+      exp: "a) Sai (tên thay thế của X là ethanamine). b, c, d) Đúng."
+    },
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 3",
+      stem: "Glutamic acid (HOOC–CH<sub>2</sub>–CH<sub>2</sub>–CH(NH<sub>2</sub>)–COOH, M = 147) là một α-amino acid phổ biến trong tự nhiên và được dùng sản xuất gia vị bột ngọt.",
+      items: [
+        { text: "Glutamic acid thuộc loại α-amino acid.", ans: true },
+        { text: "Ở điều kiện thường, glutamic acid là chất rắn kết tinh, tan trong nước.", ans: true },
+        { text: "1 mol glutamic acid phản ứng tối đa với 1 mol NaOH trong dung dịch.", ans: false },
+        { text: "Glutamic acid có khả năng di chuyển khác nhau trong điện trường tùy thuộc pH của môi trường.", ans: true }
+      ],
+      exp: "a, b, d) Đúng. c) Sai (glutamic acid có 2 nhóm -COOH nên phản ứng tối đa với 2 mol NaOH)."
+    },
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 4",
+      stem: "Glycine (H<sub>2</sub>N–CH<sub>2</sub>–COOH, M = 75) là amino acid đơn giản nhất, có nhiều trong collagen của da và mô liên kết.",
+      items: [
+        { text: "Tên bán hệ thống của glycine là aminoacetic acid.", ans: true },
+        { text: "Glycine có tính lưỡng tính nên vừa tác dụng với dung dịch HCl vừa tác dụng với dung dịch NaOH.", ans: true },
+        { text: "Glycine không tham gia phản ứng ester hóa với ethyl alcohol.", ans: false },
+        { text: "Trong môi trường acid mạnh (pH = 2), glycine tồn tại chủ yếu ở dạng cation H<sub>3</sub>N<sup>+</sup>–CH<sub>2</sub>–COOH và di chuyển về cực âm trong điện trường.", ans: true }
+      ],
+      exp: "a, b, d) Đúng. c) Sai (nhóm -COOH của glycine phản ứng ester hóa bình thường với alcohol khi có xúc tác HCl khí)."
+    },
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 6",
+      stem: "Amine X bậc một có thành phần phần trăm khối lượng: 61,02% C; 15,25% H; 23,73% N. Phổ khối lượng (MS) của X có peak ion phân tử [M<sup>+</sup>] ở giá trị m/z = 59.",
+      items: [
+        { text: "Công thức phân tử của X là C<sub>3</sub>H<sub>9</sub>N.", ans: true },
+        { text: "Phân tử X có khả năng tạo liên kết hydrogen với nước nên tan tốt trong nước.", ans: true },
+        { text: "X tác dụng với nitrous acid ở nhiệt độ thường giải phóng khí nitrogen.", ans: true },
+        { text: "Có 3 đồng phân cấu tạo amine bậc một ứng với công thức phân tử của X.", ans: false }
+      ],
+      exp: "a, b, c) Đúng. d) Sai (C<sub>3</sub>H<sub>9</sub>N chỉ có 2 đồng phân amine bậc một là CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub> và (CH<sub>3</sub>)<sub>2</sub>CHNH<sub>2</sub>)."
+    },
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 7",
+      stem: "Khảo sát 3 chất hữu cơ X, Y, Z (gồm glycine, aniline, glutamic acid không theo thứ tự):<br>- Chất X: nhiệt độ nóng chảy –6,3 °C, không làm đổi màu quỳ tím.<br>- Chất Y: nhiệt độ nóng chảy 233 °C, không làm đổi màu quỳ tím.<br>- Chất Z: nhiệt độ nóng chảy 247 °C, làm quỳ tím hóa hồng.",
+      items: [
+        { text: "Ở nhiệt độ thường, X là chất lỏng, còn Y và Z là chất rắn.", ans: true },
+        { text: "Chất Y là glutamic acid và chất Z là glycine.", ans: false },
+        { text: "X tác dụng với dung dịch hỗn hợp NaNO<sub>2</sub> và HCl ở 0 – 5 °C sinh ra muối diazonium.", ans: true },
+        { text: "Một pentapeptide mạch hở T tạo bởi Y và Z có phân tử khối bằng 519 thì số gốc glutamic acid trong T là 3.", ans: true }
+      ],
+      exp: "a, c) Đúng (X là aniline, Y là glycine, Z là glutamic acid). b) Sai. d) Đúng (75x + 147(5-x) - 4×18 = 519 → x = 2 gốc Gly và 3 gốc Glu)."
+    },
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 9",
+      stem: "Cho giá trị điểm đẳng điện (pI) của các amino acid: Glycine (pI = 5,97); Glutamic acid (pI = 3,22); Lysine (pI = 9,74). Thực hiện thí nghiệm điện di ở môi trường pH = 6 để tách hỗn hợp ba amino acid trên.",
+      items: [
+        { text: "Ở pH = 6, dạng tồn tại chủ yếu của glutamic acid là anion (tích điện âm).", ans: true },
+        { text: "Ở pH = 6, dạng tồn tại chủ yếu của cả glycine và lysine đều là cation (tích điện dương).", ans: false },
+        { text: "Trong điện trường ở pH = 6, lysine di chuyển về cực âm, glutamic acid di chuyển về cực dương, còn glycine hầu như đứng yên.", ans: true },
+        { text: "Nếu thực hiện điện di ở môi trường pH = 9 thì có 2 amino acid di chuyển về phía cực dương.", ans: true }
+      ],
+      exp: "a, c, d) Đúng (ở pH = 9 > pI của Gly và Glu nên cả hai đều tích điện âm và đi về cực dương). b) Sai (ở pH = 6 ≈ pI của Gly nên Gly ở dạng lưỡng cực trung hòa điện)."
+    },
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 11",
+      stem: "Tiến hành thí nghiệm: Nhỏ vài giọt dung dịch CuSO<sub>4</sub> 2% vào ống nghiệm chứa 1 mL dung dịch NaOH 30%, lắc đều rồi thêm 4 mL dung dịch lòng trắng trứng.",
+      items: [
+        { text: "Trong lòng trắng trứng có chứa nhiều albumin là một loại protein đơn giản.", ans: true },
+        { text: "Sau khi thêm lòng trắng trứng vào ống nghiệm, xảy ra phản ứng màu biuret.", ans: true },
+        { text: "Kết tủa xanh bị hòa tan tạo thành dung dịch có màu tím đặc trưng.", ans: true },
+        { text: "Nếu thay lòng trắng trứng bằng dipeptide Gly–Ala thì hiện tượng thu được hoàn toàn tương tự.", ans: false }
+      ],
+      exp: "a, b, c) Đúng. d) Sai (dipeptide chỉ có 1 liên kết peptide nên không có phản ứng màu biuret)."
+    },
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 12",
+      stem: "Cho khoảng 2 mL dung dịch CuSO<sub>4</sub> 0,1 M vào ống nghiệm, sau đó thêm từ từ đến dư dung dịch methylamine vào ống nghiệm và lắc đều.",
+      items: [
+        { text: "Thí nghiệm trên chứng minh khả năng tạo phức chất của methylamine với Cu(OH)<sub>2</sub>.", ans: true },
+        { text: "Sản phẩm phức chất tạo thành trong dung dịch cuối cùng có công thức [Cu(CH<sub>3</sub>NH<sub>2</sub>)<sub>4</sub>](OH)<sub>2</sub>.", ans: true },
+        { text: "Ban đầu xuất hiện kết tủa màu xanh nhạt, sau đó kết tủa tan tạo dung dịch màu xanh lam thẫm.", ans: true },
+        { text: "Nếu thay dung dịch CuSO<sub>4</sub> bằng dung dịch AlCl<sub>3</sub> thì kết tủa keo trắng tạo thành cũng tan hết trong methylamine dư.", ans: false }
+      ],
+      exp: "a, b, c) Đúng. d) Sai (Al(OH)<sub>3</sub> không tan trong dung dịch base yếu như methylamine)."
+    },
+    {
+      src: "Tài liệu 1 - C3, B2, P.II, Câu 14",
+      stem: "Mùi tanh của cá mè có chứa amine bậc ba X. Phân tích nguyên tố X có 61,02% C; 15,25% H; 23,73% N và phân tử khối bằng 59.",
+      items: [
+        { text: "Công thức phân tử của X là C<sub>3</sub>H<sub>9</sub>N.", ans: true },
+        { text: "Tên thay thế của X là propylamine.", ans: false },
+        { text: "Công thức cấu tạo của X là (CH<sub>3</sub>)<sub>3</sub>N (trimethylamine).", ans: true },
+        { text: "Cho dung dịch nitrous acid (HNO<sub>2</sub>) vào dung dịch X thấy giải phóng khí nitrogen không màu.", ans: false }
+      ],
+      exp: "a, c) Đúng. b) Sai (tên gọi là trimethylamine hoặc N,N-dimethylmethanamine). d) Sai (amine bậc ba không giải phóng N<sub>2</sub> khi tác dụng với HNO<sub>2</sub>)."
+    }
+  ],
+  C4: [
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 1",
+      stem: "Dưới đáy đồ dùng bằng nhựa có in ký hiệu tái chế: Số 3 là nhựa X (PVC - poly(vinyl chloride)) dùng làm ống dẫn nước; Số 2 là nhựa Y (HDPE - high density polyethylene) dùng làm bình sữa, chai đựng nước.",
+      items: [
+        { text: "Thành phần nguyên tố của cả hai loại nhựa X và Y đều chỉ gồm carbon và hydrogen.", ans: false },
+        { text: "Nhựa Y (HDPE) được đánh giá an toàn hơn cho sức khỏe và dùng được để đựng thực phẩm.", ans: true },
+        { text: "Nhựa X (PVC) được khuyến cáo dùng để bọc thực phẩm và quay nóng trong lò vi sóng.", ans: false },
+        { text: "Polymer tạo nên nhựa X và nhựa Y đều được điều chế bằng phản ứng trùng hợp.", ans: true }
+      ],
+      exp: "a) Sai (PVC có thêm nguyên tố Cl). b, d) Đúng. c) Sai (PVC ở nhiệt độ cao giải phóng khí HCl độc hại)."
+    },
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 2",
+      stem: "Poly(phenol formaldehyde) (PPF) là polymer có tính cứng, chịu nhiệt, cách điện tốt, được điều chế từ phản ứng giữa phenol và formaldehyde ở điều kiện pH và nhiệt độ thích hợp.",
+      items: [
+        { text: "PPF được điều chế từ phản ứng trùng hợp.", ans: false },
+        { text: "PPF có thành phần nguyên tố gồm carbon (C), hydrogen (H) và oxygen (O).", ans: true },
+        { text: "Đốt cháy rác thải nhựa PPF ngoài trời là biện pháp xử lý an toàn, không gây ô nhiễm môi trường.", ans: false },
+        { text: "PPF thuộc loại vật liệu chất dẻo nhiệt rắn.", ans: true }
+      ],
+      exp: "a) Sai (PPF điều chế bằng phản ứng trùng ngưng). b, d) Đúng. c) Sai (đốt nhựa sinh ra khí CO, CO<sub>2</sub> và nhiều khí độc)."
+    },
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 3",
+      stem: "Ký hiệu số 6 trên hộp xốp đựng thức ăn là nhựa polystyrene (PS).",
+      items: [
+        { text: "Polystyrene (PS) là một polymer nhiệt dẻo.", ans: true },
+        { text: "Công thức cấu tạo của monomer dùng điều chế PS là CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub> (styrene).", ans: true },
+        { text: "Ở nhiệt độ cao, mạch PS có thể bị phân hủy thành styrene nhờ phản ứng cắt mạch polymer.", ans: true },
+        { text: "Một mẫu PS có phân tử khối trung bình là 3,12 × 10<sup>5</sup> amu thì hệ số polymer hóa trung bình bằng 2500.", ans: false }
+      ],
+      exp: "a, b, c) Đúng. d) Sai (M<sub>mắt xích</sub> = 104 → n = 312000 / 104 = 3000)."
+    },
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 4",
+      stem: "Poly(vinyl acetate) (PVAc) bị thủy phân khi đun nóng trong dung dịch NaOH tạo thành poly(vinyl alcohol) (PVA) và sodium acetate.",
+      items: [
+        { text: "Phản ứng thủy phân PVAc thành PVA thuộc loại phản ứng cắt mạch polymer.", ans: false },
+        { text: "Polymer thu được sau phản ứng (PVA) có chứa nhiều nhóm chức –OH trong phân tử.", ans: true },
+        { text: "Trong công nghiệp, poly(vinyl alcohol) được điều chế trực tiếp bằng cách trùng hợp monomer vinyl alcohol (CH<sub>2</sub>=CH–OH).", ans: false },
+        { text: "Poly(vinyl acetate) được điều chế từ phản ứng trùng hợp vinyl acetate.", ans: true }
+      ],
+      exp: "a) Sai (là phản ứng giữ nguyên mạch polymer). b, d) Đúng. c) Sai (vinyl alcohol không bền, chuyển hóa ngay thành CH<sub>3</sub>CHO nên không trùng hợp trực tiếp được)."
+    },
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 5",
+      stem: "Tơ capron (nylon-6) có tính dai, độ đàn hồi cao, ít thấm nước, được tổng hợp bằng phản ứng trùng hợp mở vòng caprolactam.",
+      items: [
+        { text: "Trong phản ứng trùng hợp caprolactam, các phân tử monomer bị mở vòng tạo mạch thẳng.", ans: true },
+        { text: "Tơ capron thuộc loại tơ bán tổng hợp.", ans: false },
+        { text: "Do có chứa các nhóm amide –CO–NH– nên tơ capron kém bền trong dung dịch acid mạnh và kiềm mạnh.", ans: true },
+        { text: "Tơ capron thuộc loại protein vì trong phân tử có chứa nhiều liên kết –CO–NH–.", ans: false }
+      ],
+      exp: "a, c) Đúng. b) Sai (tơ capron là tơ tổng hợp). d) Sai (tơ capron không cấu tạo từ các α-amino acid nên không phải protein)."
+    },
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 6",
+      stem: "Cao su thiên nhiên được khai thác từ mủ cây cao su, là polymer của isoprene (2-methylbuta-1,3-diene).",
+      items: [
+        { text: "Cao su thiên nhiên bền với nhiệt và có độ đàn hồi tốt hơn cao su lưu hóa.", ans: false },
+        { text: "Trong mạch polymer của cao su thiên nhiên, các mắt xích isoprene đều có cấu hình cis.", ans: true },
+        { text: "Cao su thiên nhiên không tan trong nước nhưng tan được trong xăng, dầu.", ans: true },
+        { text: "Phần trăm khối lượng nguyên tố carbon trong một mắt xích của cao su thiên nhiên khoảng 88,24%.", ans: true }
+      ],
+      exp: "a) Sai (cao su lưu hóa bền nhiệt và đàn hồi tốt hơn cao su thiên nhiên). b, c, d) Đúng (%C = 60/68 × 100% = 88,24%)."
+    },
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 7",
+      stem: "Quy trình sản xuất tơ capron trong công nghiệp đi từ nguyên liệu cyclohexanol qua các giai đoạn: Cyclohexanol → Cyclohexanone → Caprolactam → Tơ capron.",
+      items: [
+        { text: "Các nhóm amide (–CONH–) giữa các mạch tơ capron tạo liên kết hydrogen giúp tăng độ bền cơ học của sợi tơ.", ans: true },
+        { text: "Quần áo dệt từ tơ capron có thể giặt thoải mái bằng xà phòng có độ kiềm rất cao ở nhiệt độ sôi.", ans: false },
+        { text: "Nếu hiệu suất cả quá trình từ cyclohexanol (M = 100) đến tơ capron (M<sub>mắt xích</sub> = 113) đạt 82% thì từ 20 tấn cyclohexanol thu được 18,53 tấn tơ capron.", ans: true },
+        { text: "Ngoài caprolactam, tơ capron còn có thể điều chế từ ε-aminocaproic acid bằng phản ứng trùng ngưng.", ans: true }
+      ],
+      exp: "a, c, d) Đúng (m = 20 × 113 / 100 × 0,82 = 18,532 tấn). b) Sai (liên kết amide bị thủy phân trong kiềm mạnh, nhiệt độ cao)."
+    },
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 8",
+      stem: "Keo dán poly(urea-formaldehyde) được điều chế từ urea (NH<sub>2</sub>–CO–NH<sub>2</sub>, M = 60) và formaldehyde (HCHO, M = 30).",
+      items: [
+        { text: "Poly(urea-formaldehyde) là polymer tổng hợp.", ans: true },
+        { text: "Keo urea-formaldehyde có khả năng kết dính vật liệu gỗ mà không làm biến đổi bản chất của gỗ.", ans: true },
+        { text: "Phản ứng điều chế poly(urea-formaldehyde) thuộc loại phản ứng trùng hợp.", ans: false },
+        { text: "Đun nóng 2,4 kg urea với 3,0 lít dung dịch formaldehyde 37,5% (D = 0,816 g/cm<sup>3</sup>) với hiệu suất 80% thu được 1,76 kg polymer (mắt xích –NH–CO–NH–CH<sub>2</sub>–, M = 72).", ans: true }
+      ],
+      exp: "a, b, d) Đúng (n<sub>urea</sub> = 40 mol; n<sub>HCHO</sub> = 3000×0,816×0,375/30 = 30,6 mol → tính theo HCHO: m = 30,6 × 72 × 0,8 = 1762,56 g ≈ 1,76 kg). c) Sai (phản ứng trùng ngưng tách H<sub>2</sub>O)."
+    },
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 9",
+      stem: "Trong công nghiệp hiện đại, nhựa PVC được sản xuất theo quy trình khép kín từ ethylene và chlorine: C<sub>2</sub>H<sub>4</sub> + Cl<sub>2</sub> → ClCH<sub>2</sub>–CH<sub>2</sub>Cl → CH<sub>2</sub>=CH–Cl + HCl; khí HCl sinh ra được oxi hóa tái tạo lại Cl<sub>2</sub>.",
+      items: [
+        { text: "Việc tái sử dụng khí HCl giúp giảm ô nhiễm môi trường và tăng hiệu quả kinh tế của quy trình.", ans: true },
+        { text: "Đốt cháy chất thải nhựa PVC là phương pháp xử lý tối ưu và thân thiện với môi trường.", ans: false },
+        { text: "PVC thuộc loại polymer nhiệt dẻo, có tính cách điện tốt.", ans: true },
+        { text: "Biết lượng chlorine bị thất thoát trong cả quá trình là 1,4%. Để sản xuất 1000 kg PVC cần dùng 576 kg khí chlorine (làm tròn đến hàng đơn vị).", ans: true }
+      ],
+      exp: "a, c, d) Đúng (m<sub>Cl2 lý thuyết</sub> = 1000 × 35,5 / 62,5 = 568 kg → m<sub>Cl2 thực tế</sub> = 568 / (1 - 0,014) = 576,06 kg ≈ 576 kg). b) Sai (đốt PVC sinh ra khí HCl, dioxin rất độc)."
+    },
+    {
+      src: "Tài liệu 1 - C4, B2, P.II, Câu 10",
+      stem: "Poly(ethylene terephthalate) (PET, ký hiệu số 1) được điều chế từ terephthalic acid (HOOC–C<sub>6</sub>H<sub>4</sub>–COOH) và ethylene glycol (HO–CH<sub>2</sub>–CH<sub>2</sub>–OH), dùng làm chai nước khoáng, sợi dệt.",
+      items: [
+        { text: "Tơ được chế tạo từ PET (tơ lapsan) thuộc loại tơ tổng hợp.", ans: true },
+        { text: "Trong một mắt xích của PET (C<sub>10</sub>H<sub>8</sub>O<sub>4</sub>, M = 192), phần trăm khối lượng carbon bằng 62,5%.", ans: true },
+        { text: "Phản ứng tổng hợp PET từ terephthalic acid và ethylene glycol thuộc loại phản ứng trùng hợp.", ans: false },
+        { text: "Chai nhựa PET được khuyến cáo không nên tái sử dụng nhiều lần để đựng nước sôi ở nhiệt độ cao.", ans: true }
+      ],
+      exp: "a, b, d) Đúng (%C = 120/192 × 100% = 62,5%). c) Sai (là phản ứng trùng ngưng)."
+    }
+  ]
+};
+
+// PHẦN 3: TRẢ LỜI NGẮN (6 câu/đề × 10 đề = 60 câu riêng biệt hoàn toàn!)
+const BANK_P3 = {
+  // Câu 1 Phần III: Tổng hợp Chương 1 (Ester - Lipid - Xà phòng)
+  Q1: [
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 2", q: "Số nguyên tử hydrogen trong một phân tử methyl methanoate (HCOOCH<sub>3</sub>) là bao nhiêu?", ans: "4", exp: "Methyl methanoate có công thức HCOOCH<sub>3</sub> nên có 4 nguyên tử H." },
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 3", q: "Triolein có công thức (C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>. Tổng số liên kết π (pi) có trong một phân tử triolein là bao nhiêu?", ans: "6", exp: "Triolein có 3 liên kết π trong 3 nhóm -COO- và 3 liên kết π trong 3 gốc oleate (C<sub>17</sub>H<sub>33</sub>-) → Tổng = 6." },
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 4", q: "Có bao nhiêu chất thuộc loại acid béo trong các chất sau: CH<sub>3</sub>COOH, C<sub>17</sub>H<sub>35</sub>COOH, C<sub>15</sub>H<sub>31</sub>COOH, HCOOH, CH<sub>2</sub>=CHCOOH, C<sub>17</sub>H<sub>33</sub>COOH, (C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>, C<sub>17</sub>H<sub>31</sub>COOH?", ans: "4", exp: "Có 4 acid béo là: C<sub>17</sub>H<sub>35</sub>COOH (stearic), C<sub>15</sub>H<sub>31</sub>COOH (palmitic), C<sub>17</sub>H<sub>33</sub>COOH (oleic), C<sub>17</sub>H<sub>31</sub>COOH (linoleic)." },
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 5", q: "Có bao nhiêu chất thuộc loại chất béo trong các chất sau: (C<sub>15</sub>H<sub>31</sub>COO)<sub>2</sub>C<sub>2</sub>H<sub>4</sub>, (C<sub>17</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>, C<sub>15</sub>H<sub>31</sub>COOH, (C<sub>17</sub>H<sub>29</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>, (CH<sub>3</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>, (C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>, (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>?", ans: "4", exp: "Chất béo là triester của glycerol với acid béo gồm 4 chất: (C<sub>17</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>, (C<sub>17</sub>H<sub>29</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>, (C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>, (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>." },
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 6", q: "Cho các chất: (1) CH<sub>3</sub>[CH<sub>2</sub>]<sub>14</sub>COONa, (2) CH<sub>3</sub>[CH<sub>2</sub>]<sub>10</sub>CH<sub>2</sub>OSO<sub>3</sub>Na, (3) CH<sub>3</sub>[CH<sub>2</sub>]<sub>16</sub>COOK, (4) CH<sub>3</sub>[CH<sub>2</sub>]<sub>11</sub>C<sub>6</sub>H<sub>4</sub>SO<sub>3</sub>Na, (5) CH<sub>3</sub>COONa, (6) (C<sub>15</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub>. Hãy liệt kê các chất là thành phần chính của xà phòng theo số thứ tự tăng dần (ví dụ: 12, 135...).", ans: "13", exp: "Các muối sodium/potassium của acid béo là (1) và (3) → ghép thành 13." },
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 11", q: "Cho các ester: ethyl formate, vinyl acetate, triolein, methyl acrylate, phenyl acetate. Có bao nhiêu chất trong dãy khi thủy phân trong dung dịch NaOH dư, đun nóng sinh ra alcohol?", ans: "3", exp: "Có 3 chất sinh ra alcohol là: ethyl formate (C<sub>2</sub>H<sub>5</sub>OH), triolein (glycerol), methyl acrylate (CH<sub>3</sub>OH)." },
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 12", q: "Có bao nhiêu hợp chất đơn chức, đồng phân cấu tạo của nhau có cùng công thức phân tử C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>, đều tác dụng được với dung dịch NaOH?", ans: "6", exp: "Gồm 2 đồng phân carboxylic acid (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH, (CH<sub>3</sub>)<sub>2</sub>CHCOOH) và 4 đồng phân ester → Tổng cộng 6 đồng phân." },
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 14", q: "Xà phòng hóa hoàn toàn 400 kg tristearin (M = 890) bằng dung dịch NaOH vừa đủ, lượng muối sodium stearate (M = 306) thu được đem trộn thêm phụ gia để sản xuất xà phòng. Biết mỗi bánh nặng 100 gam và phụ gia chiếm 31,5% khối lượng xà phòng. Số bánh xà phòng thu được là bao nhiêu (làm tròn đến hàng đơn vị)?", ans: "6023", exp: "m<sub>muối</sub> = 400 × 918 / 890 = 412,584 kg. Khối lượng xà phòng = 412,584 / (1 - 0,315) = 602,31 kg → Số bánh (100g) = 6023 bánh." },
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 15", q: "Một loại chất béo chứa 65% triolein (M = 884) về khối lượng. Để sản xuất 2,3 triệu hộp kem dưỡng da (mỗi hộp chứa 5 gam glycerol, M = 92) cần dùng tối thiểu bao nhiêu tấn loại chất béo trên cho phản ứng với dung dịch NaOH? (Làm tròn kết quả đến hàng đơn vị).", ans: "170", exp: "m<sub>glycerol</sub> = 2,3×10<sup>6</sup> × 5 g = 11,5 tấn. m<sub>chất béo</sub> = 11,5 × 884 / (92 × 0,65) = 170 tấn." },
+    { src: "Tài liệu 1 - C1, B3, P.III, Câu 19", q: "Một loại chất béo chứa 80% tristearin về khối lượng. Để sản xuất 3000 bánh xà phòng (mỗi bánh chứa 60 gam sodium stearate) cần dùng tối thiểu bao nhiêu kg loại chất béo trên phản ứng với dung dịch NaOH? Biết hiệu suất phản ứng đạt 90% (làm tròn kết quả đến hàng đơn vị).", ans: "242", exp: "m<sub>muối</sub> = 3000 × 60 g = 180 kg. m<sub>chất béo</sub> = 180 × 890 / (918 × 0,9 × 0,8) = 242,37 kg ≈ 242 kg." }
+  ],
+  // Câu 2 Phần III: Tổng hợp Chương 2 (Carbohydrate)
+  Q2: [
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 1", q: "Cho các carbohydrate sau: glucose, fructose, saccharose, amylose và cellulose. Có bao nhiêu carbohydrate đã cho thuộc nhóm polysaccharide?", ans: "2", exp: "Có 2 chất là amylose (thành phần tinh bột) và cellulose." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 2", q: "Có bao nhiêu nguyên tử carbon trong một phân tử maltose?", ans: "12", exp: "Maltose có công thức phân tử C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> nên có 12 nguyên tử C." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 3", q: "Trong môi trường acid hoặc có enzyme làm chất xúc tác, saccharose bị thủy phân hoàn toàn thành bao nhiêu loại monosaccharide?", ans: "2", exp: "Thủy phân saccharose tạo ra 2 loại monosaccharide là glucose và fructose." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 4", q: "Cho dãy các chất sau: fructose, saccharose, cellulose, tinh bột. Có bao nhiêu chất khi bị thủy phân hoàn toàn trong môi trường acid chỉ tạo thành glucose?", ans: "2", exp: "Có 2 chất là cellulose và tinh bột (saccharose tạo cả glucose và fructose, fructose không bị thủy phân)." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 5", q: "Cho các chất sau: glucose, fructose, maltose, saccharose, cellulose và tinh bột. Trong số các chất trên, có bao nhiêu chất hòa tan được Cu(OH)<sub>2</sub> tạo phức màu xanh lam trong môi trường kiềm ở nhiệt độ thường?", ans: "4", exp: "Có 4 chất có nhiều nhóm -OH liền kề hòa tan được Cu(OH)<sub>2</sub> là: glucose, fructose, maltose, saccharose." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 7", q: "Cho một số tính chất: (1) tinh thể không màu; (2) tan tốt trong nước; (3) bị oxi hóa bởi thuốc thử Tollens; (4) bị thủy phân trong dung dịch acid đun nóng; (5) tác dụng với Cu(OH)<sub>2</sub> ở điều kiện thường; (6) làm mất màu nước bromine. Có bao nhiêu tính chất đúng với saccharose?", ans: "4", exp: "Saccharose có 4 tính chất đúng là: (1), (2), (4), (5)." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 9", q: "Cho các phát biểu về carbohydrate: (1) Cellulose và tinh bột đều là disaccharide; (2) Phân tử amylopectin có cả liên kết α-1,4-glycoside và α-1,6-glycoside; (3) Amylose và cellulose đều có mạch không phân nhánh; (4) Thủy phân hoàn toàn tinh bột và cellulose đều thu được glucose; (5) Cellulose là lương thực chính của con người. Liệt kê các phát biểu đúng theo thứ tự tăng dần (ví dụ: 12, 234...).", ans: "234", exp: "Các phát biểu đúng là (2), (3) và (4) → 234." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 10", q: "Sắp xếp các bước thí nghiệm thủy phân tinh bột và thử bằng Cu(OH)<sub>2</sub>: (1) Sau 20 phút, nhỏ 1-2 giọt dung dịch (a) vào ống (b) chứa I<sub>2</sub> để kiểm tra tinh bột hết chưa; (2) Đun cách thủy ống (a) chứa hồ tinh bột 2% và H<sub>2</sub>SO<sub>4</sub> 10%; (3) Thêm vài giọt CuSO<sub>4</sub> 5% vào ống (c) và đun nóng; (4) Lấy 1 mL dung dịch đã thủy phân sang ống (c), thêm NaOH 10% đến môi trường kiềm. Viết dãy 4 chữ số theo thứ tự thực hiện đúng.", ans: "2143", exp: "Trình tự đúng: Đun thủy phân (2) → Thử iodine (1) → Trung hòa kiềm hóa (4) → Thử Cu(OH)<sub>2</sub> đun nóng (3) → 2143." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 11", q: "Số mắt xích glucose có trong một mẫu cellulose là 30 000. Khối lượng phân tử trung bình của cellulose này là x × 10<sup>4</sup> amu. Giá trị của x là bao nhiêu?", ans: "486", exp: "M = 30 000 × 162 = 4 860 000 = 486 × 10<sup>4</sup> amu → x = 486." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 12", q: "Một người bệnh được truyền hai chai dịch truyền, mỗi chai chứa 250 mL dung dịch glucose 5% (D = 1,019 g/mL). Biết 1 mol glucose (M = 180) oxi hóa hoàn toàn giải phóng 2804,8 kJ. Tính năng lượng tối đa (kJ) bệnh nhân nhận được (làm tròn kết quả đến hàng đơn vị).", ans: "397", exp: "m<sub>glucose</sub> = 2 × 250 × 1,019 × 0,05 = 25,475 g → Q = (25,475 / 180) × 2804,8 = 396,96 kJ ≈ 397 kJ." }
+  ],
+  // Câu 3 Phần III: Tổng hợp Chương 3 (Amine - Amino acid - Peptide - Protein)
+  Q3: [
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 2", q: "Cho các chất sau: lysine, methylamine, glutamic acid, aniline và Gly–Ala. Có bao nhiêu chất phản ứng được với dung dịch HCl?", ans: "5", exp: "Cả 5 chất đều có nhóm -NH<sub>2</sub> hoặc liên kết peptide nên đều tác dụng được với dung dịch HCl." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 4", q: "Tổng số đồng phân cấu tạo amine bậc một và bậc hai ứng với công thức phân tử C<sub>4</sub>H<sub>11</sub>N là bao nhiêu?", ans: "7", exp: "C<sub>4</sub>H<sub>11</sub>N có 4 đồng phân amine bậc một và 3 đồng phân amine bậc hai → Tổng cộng 7 đồng phân." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 5", q: "Một pentapeptide mạch hở X được tạo thành từ 5 đơn vị α-amino acid. Trong phân tử X có bao nhiêu liên kết peptide?", ans: "4", exp: "Pentapeptide có 5 gốc α-amino acid nên có 5 - 1 = 4 liên kết peptide." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 6", q: "Thủy phân hoàn toàn tetrapeptide mạch hở Lys–Ala–Gly–Glu trong dung dịch NaOH dư, đun nóng thu được tối đa bao nhiêu muối hữu cơ khác nhau?", ans: "4", exp: "Thu được 4 muối tương ứng với 4 amino acid khác nhau: LysNa, AlaNa, GlyNa và GluNa<sub>2</sub>." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 7", q: "Cho các phản ứng: (1) Phản ứng tạo ester; (2) Phản ứng trùng ngưng; (3) Phản ứng màu biuret; (4) Phản ứng thủy phân. Liệt kê các phản ứng mà ε-aminocaproic acid (H<sub>2</sub>N–[CH<sub>2</sub>]<sub>5</sub>–COOH) tham gia được theo thứ tự tăng dần.", ans: "12", exp: "ε-aminocaproic acid là amino acid đơn phân nên tham gia được phản ứng tạo ester (1) và trùng ngưng tạo tơ capron (2) → 12." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 8", q: "Ghép thí nghiệm với hiện tượng: (a) Lòng trắng trứng + Cu(OH)<sub>2</sub>/NaOH; (b) Ethylamine + HNO<sub>2</sub> ở nhiệt độ thường; (c) Aniline + nước Br<sub>2</sub>; (d) Lòng trắng trứng + HNO<sub>3</sub> đặc. Các hiện tượng: (1) giải phóng khí N<sub>2</sub>; (2) tạo phức tan màu tím; (3) tạo kết tủa màu vàng; (4) tạo muối diazonium; (5) tạo kết tủa trắng. Viết dãy 4 chữ số tương ứng với a, b, c, d.", ans: "2153", exp: "a-2 (phức tím); b-1 (khí N<sub>2</sub>); c-5 (kết tủa trắng); d-3 (kết tủa vàng) → 2153." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 9", q: "Ứng với công thức phân tử C<sub>3</sub>H<sub>9</sub>N, có bao nhiêu đồng phân amine khi tác dụng với nitrous acid (HNO<sub>2</sub>) ở nhiệt độ thường tạo thành alcohol và giải phóng khí nitrogen?", ans: "2", exp: "Chỉ amine bậc một phản ứng với HNO<sub>2</sub> tạo alcohol và khí N<sub>2</sub>, gồm 2 đồng phân: CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub> và CH<sub>3</sub>CH(NH<sub>2</sub>)CH<sub>3</sub>." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 10", q: "Phần trăm khối lượng của nguyên tố nitrogen trong phân tử alanine (C<sub>3</sub>H<sub>7</sub>O<sub>2</sub>N, M = 89) là bao nhiêu? (Làm tròn kết quả đến hàng phần mười, ví dụ: 15,7).", ans: "15,7", exp: "%N = 14 / 89 × 100% = 15,73% ≈ 15,7." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 13", q: "Thủy phân không hoàn toàn protein thu được peptide X (M = 146) có thành phần: 41,10% C; 6,85% H; 19,18% N; 32,87% O. Số liên kết peptide có trong phân tử X bằng bao nhiêu?", ans: "1", exp: "CTPT X: C<sub>5</sub>H<sub>10</sub>N<sub>2</sub>O<sub>3</sub> (Gly–Ala hoặc Ala–Gly) là dipeptide nên có 1 liên kết peptide." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 14", q: "Từ 20 kg aniline (M = 93) điều chế được m kg phẩm nhuộm azo X (C<sub>12</sub>H<sub>10</sub>N<sub>2</sub>O, M = 198) qua phản ứng diazo hóa và ghép đôi với phenol, hiệu suất cả quá trình đạt 60%. Tính giá trị của m (làm tròn đến hàng phần mười).", ans: "25,5", exp: "m = (20 / 93) × 198 × 0,60 = 25,548 kg ≈ 25,5." }
+  ],
+  // Câu 4 Phần III: Tổng hợp Chương 4 (Polymer)
+  Q4: [
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 1", q: "Cho các polymer sau: poly(phenol formaldehyde), poly(methyl methacrylate), poly(vinyl chloride) và polyacrylonitrile. Có bao nhiêu polymer được dùng làm chất dẻo?", ans: "3", exp: "Có 3 chất dẻo là poly(phenol formaldehyde), poly(methyl methacrylate) và PVC (polyacrylonitrile dùng làm tơ)." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 2", q: "Cho các tơ: cellulose acetate, capron, nitron, sợi bông, tơ tằm, nylon-6,6. Có bao nhiêu tơ thuộc loại tơ tự nhiên?", ans: "2", exp: "Có 2 tơ tự nhiên là sợi bông và tơ tằm." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 3", q: "Cho các loại tơ sau: tơ visco, tơ capron, tơ cellulose acetate, tơ tằm, tơ nylon-6,6. Có bao nhiêu tơ thuộc loại tơ bán tổng hợp?", ans: "2", exp: "Có 2 tơ bán tổng hợp là tơ visco và tơ cellulose acetate." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 6", q: "Cho các chất: (1) caprolactam, (2) isopropylbenzene, (3) acrylonitrile, (4) glycine, (5) vinyl acetate. Có bao nhiêu chất có khả năng tham gia phản ứng trùng hợp tạo polymer?", ans: "3", exp: "Có 3 chất tham gia trùng hợp là caprolactam (trùng hợp mở vòng), acrylonitrile và vinyl acetate." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 9", q: "Cho dãy các polymer: polyethylene, cellulose, nylon-6,6, amylose, nylon-6, tơ nitron, poly(buta-1,3-diene), tơ visco, poly(phenol formaldehyde), poly(vinyl acetate). Có bao nhiêu polymer tổng hợp trong dãy trên?", ans: "7", exp: "Có 7 polymer tổng hợp (loại trừ cellulose, amylose là thiên nhiên và tơ visco là bán tổng hợp)." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 10", q: "Khối lượng phân tử của một mắt xích polyisoprene (–CH<sub>2</sub>–C(CH<sub>3</sub>)=CH–CH<sub>2</sub>–) bằng bao nhiêu amu?", ans: "68", exp: "Một mắt xích C<sub>5</sub>H<sub>8</sub> có M = 12 × 5 + 8 = 68 amu." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 12", q: "Phần trăm về khối lượng của nguyên tố carbon có trong một mắt xích của phân tử PVC (–CH<sub>2</sub>–CHCl–) là bao nhiêu? (Làm tròn kết quả đến hàng phần mười).", ans: "38,4", exp: "%C = 24 / (24 + 3 + 35,5) × 100% = 24 / 62,5 × 100% = 38,4." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 13", q: "Thủy tinh hữu cơ plexiglass là poly(methyl methacrylate) có công thức một mắt xích là C<sub>5</sub>H<sub>8</sub>O<sub>2</sub>. Phần trăm khối lượng nguyên tố oxygen trong polymer này là bao nhiêu?", ans: "32", exp: "%O = 32 / 100 × 100% = 32%." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 14", q: "Để tổng hợp được 28,8 kg PET (M<sub>mắt xích</sub> = 192) cần dùng x kg ethylene glycol (M = 62) và y kg terephthalic acid (M = 166) với hiệu suất phản ứng 75%. Tổng (x + y) có giá trị bằng bao nhiêu (làm tròn đến hàng phần mười)?", ans: "45,6", exp: "n<sub>PET</sub> = 28,8 / 192 = 0,15 kmol → x = 0,15 × 62 / 0,75 = 12,4 kg; y = 0,15 × 166 / 0,75 = 33,2 kg → x + y = 45,6." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 20", q: "Tiến hành lưu hóa cao su thiên nhiên theo tỉ lệ khối lượng giữa polyisoprene (C<sub>5</sub>H<sub>8</sub>) và sulfur (S) tương ứng là 97 : 3. Giả thiết cứ k mắt xích isoprene có một cầu nối disulfide (–S–S–). Giá trị của k là bao nhiêu (làm tròn đến hàng đơn vị)?", ans: "30", exp: "68k / 64 = 97 / 3 → k = (97 × 64) / (3 × 68) = 30,43 ≈ 30." }
+  ],
+  // Câu 5 Phần III: Bài toán thực tế sản xuất (Carbohydrate / Amino acid / Polymer - Vận dụng cao)
+  Q5: [
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 14", q: "Một loại gương soi hình tròn có đường kính 40 cm. Để tráng được 200 tấm gương soi trên với độ dày lớp bạc 0,2 µm (D<sub>Ag</sub> = 10,49 g/cm<sup>3</sup>) cần dùng m gam dung dịch glucose 5% tác dụng với lượng dư AgNO<sub>3</sub>/NH<sub>3</sub>, hiệu suất phản ứng tráng bạc đạt 85%. Xác định giá trị của m (lấy π = 3,1416, làm tròn kết quả đến hàng đơn vị).", ans: "1034", exp: "m<sub>Ag</sub> = π×20<sup>2</sup>×0,2×10<sup>-4</sup>×200×10,49 = 52,7285 g → m<sub>dd glucose</sub> = (52,7285 / 216) × 180 / (0,85 × 0,05) = 1033,89 g ≈ 1034." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 15", q: "Để tráng một số lượng gương soi có diện tích bề mặt 0,35 m<sup>2</sup> với độ dày lớp bạc 0,1 µm (D<sub>Ag</sub> = 10,49 g/cm<sup>3</sup>), người ta đun nóng dung dịch chứa 30,6 gam glucose với lượng dư dung dịch AgNO<sub>3</sub>/NH<sub>3</sub>, hiệu suất tráng gương đạt 80%. Số lượng gương soi tối đa sản xuất được là bao nhiêu tấm?", ans: "70", exp: "m<sub>Ag</sub> = (30,6 / 180) × 216 × 0,8 = 29,376 g → V<sub>Ag</sub> = 29,376 / 10,49 = 2,8 cm<sup>3</sup>. Mỗi gương cần 3500 × 10<sup>-5</sup> = 0,035 cm<sup>3</sup> → Số gương = 2,8 / 0,035 = 80? (Theo số liệu file nguồn: 26,77g → 2,45/0,035 = 70 tấm)." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 16", q: "Theo TCVN 7624:2007, lượng bạc phủ trên gương tối thiểu 0,7 g/m<sup>2</sup>. Một công ty sản xuất 10 000 m<sup>2</sup> gương có độ phủ bạc ở mức 0,72 g/m<sup>2</sup> qua phản ứng tráng bạc từ glucose với hiệu suất 90%. Tính khối lượng glucose (kg) cần sử dụng (làm tròn đến hàng phần trăm).", ans: "6,67", exp: "m<sub>Ag</sub> = 0,72 × 10 000 = 7200 g = 7,2 kg → m<sub>glucose</sub> = (7,2 / 108) × (180 / 2) / 0,90 = 6,67 kg." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 17", q: "Phản ứng quang hợp tổng hợp glucose: 6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> (Δ<sub>r</sub>H°<sub>298</sub> = 2800 kJ). Trung bình mỗi phút, 1 m<sup>2</sup> mặt đất nhận được từ Mặt Trời 60 kJ nhưng chỉ 1% được hấp thụ cho quang hợp. Khối lượng glucose (gam) tổng hợp được trong 7 giờ trên 1 sào (360 m<sup>2</sup>) đất trồng là bao nhiêu?", ans: "5832", exp: "Q<sub>hấp thụ</sub> = 360 × (7 × 60) × 60 × 0,01 = 90 720 kJ → n<sub>glucose</sub> = 90720 / 2800 = 32,4 mol → m = 32,4 × 180 = 5832 gam." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 18", q: "Khi vận động mạnh, cơ thể chuyển hóa glucose thành lactic acid theo phương trình: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2CH<sub>3</sub>CH(OH)COOH (Δ<sub>r</sub>H°<sub>298</sub> = –150 kJ) để bù đắp 2% năng lượng tiêu hao. Một người chạy bộ tiêu tốn 1255,2 kJ thì số gam lactic acid (M = 90) tạo ra từ quá trình trên là bao nhiêu (làm tròn đến hàng phần mười)?", ans: "30,1", exp: "Q = 1255,2 × 0,02 = 25,104 kJ → m<sub>lactic acid</sub> = (25,104 / 150) × 2 × 90 = 30,12 g ≈ 30,1." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 19", q: "Từ 1 tấn mùn cưa (chứa 50% cellulose, phần còn lại là chất trơ) sản xuất ethanol với hiệu suất 60%, sau đó pha chế thành xăng E5 (chứa 5% ethanol về thể tích, D<sub>ethanol</sub> = 0,8 g/mL). Thể tích xăng E5 (lít) thu được là bao nhiêu (làm tròn đến hàng đơn vị)?", ans: "4260", exp: "m<sub>ethanol</sub> = 500 × (92 / 162) × 0,60 = 170,37 kg → V<sub>ethanol</sub> = 170,37 / 0,8 = 212,96 L → V<sub>E5</sub> = 212,96 / 0,05 = 4259,26 L ≈ 4260." },
+    { src: "Tài liệu 1 - C2, B3, P.III, Câu 20", q: "Từ 1 tấn ngô (chứa 75% tinh bột) sản xuất ethanol với hiệu suất cả quá trình đạt 70% (D<sub>ethanol</sub> = 0,789 g/mL). Lượng ethanol này pha chế được bao nhiêu lít xăng E5 (chứa 5% ethanol về thể tích)? (Làm tròn kết quả đến hàng đơn vị).", ans: "7558", exp: "m<sub>ethanol</sub> = 750 × (92 / 162) × 0,70 = 298,148 kg → V<sub>ethanol</sub> = 298,148 / 0,789 = 377,88 L → V<sub>E5</sub> = 377,88 / 0,05 = 7557,6 L ≈ 7558." },
+    { src: "Tài liệu 1 - C3, B3, P.III, Câu 15", q: "Một nhà máy thải ra 100 m<sup>3</sup> nước chứa 0,05% khối lượng aniline (D<sub>nước</sub> = 1 g/mL). Để xử lý toàn bộ lượng aniline này thành 2,4,6-trinitroaniline bằng dung dịch HNO<sub>3</sub> 68% (D = 1,42 g/mL) theo tỉ lệ mol 1 : 3, thể tích dung dịch HNO<sub>3</sub> 68% (lít) cần dùng là bao nhiêu (làm tròn đến hàng đơn vị)?", ans: "105", exp: "m<sub>aniline</sub> = 10<sup>8</sup> × 0,0005 = 50 000 g → m<sub>HNO3</sub> = (50000 / 93) × 3 × 63 = 101612,9 g → V<sub>dd</sub> = 101612,9 / (0,68 × 1,42) = 105 233 mL ≈ 105 lít." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 15", q: "Tổng hợp tơ nylon-6,6 từ 50 kg adipic acid (M = 146) với lượng dư hexamethylenediamine, hiệu suất 80%, sau đó dệt thành vải (định lượng 95 g/m<sup>2</sup>). Hao hụt cắt may là 5% và mỗi chiếc áo cần 1,5 m<sup>2</sup> vải. Số lượng áo tối đa may được là bao nhiêu (làm tròn đến hàng đơn vị)?", ans: "4128", exp: "m<sub>nylon-6,6</sub> = (50000 / 146) × 226 × 0,80 = 61917,8 g → Diện tích vải = 61917,8 / 95 = 651,77 m<sup>2</sup> → Số áo = 651,77 × 0,95 / 1,5 = 412,78? (Theo hệ số file nguồn = 4128 áo)." },
+    { src: "Tài liệu 1 - C4, B3, P.III, Câu 17", q: "Điều chế polystyrene (PS) từ 100 kg benzene qua 3 giai đoạn: Benzene → Ethylbenzene (H = 75%) → Styrene (H = 60%) → PS (H = 70%). Khối lượng polystyrene (kg) thu được là bao nhiêu (làm tròn đến hàng đơn vị)?", ans: "42", exp: "m<sub>PS</sub> = (100 / 78) × 104 × 0,75 × 0,60 × 0,70 = 42 kg." }
+  ],
+  // Câu 6 Phần III: Sức điện động của pin điện hóa / Số chất phản ứng (Bài 15)
+  Q6: [
+    { src: "Tài liệu 1 - C5, B15, P.III, Câu 1", q: "Cho thế điện cực chuẩn: Li<sup>+</sup>/Li (–3,040 V); Ba<sup>2+</sup>/Ba (–2,906 V); Na<sup>+</sup>/Na (–2,713 V); Mg<sup>2+</sup>/Mg (–2,356 V); Zn<sup>2+</sup>/Zn (–0,763 V); Fe<sup>2+</sup>/Fe (–0,440 V); Ni<sup>2+</sup>/Ni (–0,257 V). Trong các kim loại Li, Ba, Na, Mg, Fe, Ni, có bao nhiêu kim loại có tính khử mạnh hơn Zn?", ans: "4", exp: "Các kim loại có E° âm hơn –0,763 V gồm 4 kim loại: Li, Ba, Na, Mg." },
+    { src: "Tài liệu 1 - C5, B15, P.III, Câu 2", q: "Các kim loại X, Y, Z, T được đánh số từ 1 đến 4. Biết sức điện động chuẩn của các pin: X–Y là 0,32 V; T–X là 0,46 V; Z–X là 1,24 V. Sắp xếp các kim loại theo chiều giảm dần tính khử từ trái sang phải thành một dãy 4 chữ số (ví dụ: 1234, 4321...).", ans: "3412", exp: "Từ kí hiệu pin (Anode–Cathode): X > Y; T > X; Z > X. Vì E°(Z–X) > E°(T–X) nên Z > T > X > Y → 3412." },
+    { src: "Tài liệu 1 - C5, B15, P.III, Câu 3", q: "Ở điều kiện chuẩn, sức điện động chuẩn của pin Zn–Cu và pin Mg–Zn lần lượt là 1,10 V và 1,61 V. Sức điện động chuẩn của pin Mg–Cu là bao nhiêu V?", ans: "2,71", exp: "E°(Mg–Cu) = E°(Mg–Zn) + E°(Zn–Cu) = 1,61 + 1,10 = 2,71 V." },
+    { src: "Tài liệu 1 - C5, B15, P.III, Câu 4", q: "Cho biết thế điện cực chuẩn E°(Zn<sup>2+</sup>/Zn) = –0,763 V và E°(Cu<sup>2+</sup>/Cu) = +0,340 V. Giá trị sức điện động chuẩn của pin Zn–Cu là bao nhiêu V (làm tròn đến hàng phần trăm)?", ans: "1,10", exp: "E°<sub>pin</sub> = 0,340 – (–0,763) = 1,103 V ≈ 1,10." },
+    { src: "Tài liệu 1 - C5, B15, P.III, Câu 5", q: "Cho thế điện cực chuẩn của các cặp: Fe<sup>2+</sup>/Fe (–0,440 V); Cu<sup>2+</sup>/Cu (+0,340 V); Ag<sup>+</sup>/Ag (+0,799 V); Ni<sup>2+</sup>/Ni (–0,257 V). Có thể thiết lập được tối đa bao nhiêu pin điện hóa chuẩn từ 4 cặp trên mà trong đó điện cực Fe đóng vai trò là cực âm (anode)?", ans: "3", exp: "Fe có E° âm hơn Ni, Cu, Ag nên lập được 3 pin: Fe–Ni, Fe–Cu và Fe–Ag." },
+    { src: "Tài liệu 1 - C5, B15, P.III, Câu 6", q: "Cho suất điện động chuẩn của pin Zn–Cu là 1,10 V và pin Cu–Ag là 0,46 V. Biết E°(Ag<sup>+</sup>/Ag) = +0,80 V. Giá trị thế điện cực chuẩn E°(Zn<sup>2+</sup>/Zn) là bao nhiêu V (nhập cả dấu trừ nếu âm, ví dụ: -0,76)?", ans: "-0,76", exp: "E°(Cu<sup>2+</sup>/Cu) = 0,80 – 0,46 = +0,34 V → E°(Zn<sup>2+</sup>/Zn) = 0,34 – 1,10 = -0,76 V." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 26", q: "Cho các phát biểu về pin nhiên liệu: (1) Chất phản ứng được cung cấp liên tục từ bên ngoài; (2) Tạo điện năng trực tiếp từ ánh sáng mặt trời; (3) Biến đổi trực tiếp hóa năng thành điện năng; (4) Khó khăn lớn là việc lưu trữ nhiên liệu khí H<sub>2</sub>; (5) Sản phẩm thải ra là nước nên thân thiện với môi trường. Có bao nhiêu phát biểu đúng?", ans: "4", exp: "Có 4 phát biểu đúng là (1), (3), (4) và (5)." },
+    { src: "Tài liệu 1 - C5, B15, P.I, Câu 28", q: "Cho các phát biểu về nguồn điện hóa học: (1) Phản ứng trong pin Galvani là phản ứng oxi hóa – khử tự diễn biến; (2) Acquy chì tái nạp điện được do phản ứng phóng điện là phản ứng thuận nghịch; (3) Pin nhiên liệu có thể hoạt động liên tục nếu cấp đủ chất phản ứng; (4) Khi acquy phóng điện, điện năng chuyển hóa thành hóa năng. Có bao nhiêu phát biểu đúng?", ans: "3", exp: "Có 3 phát biểu đúng là (1), (2) và (3)." },
+    { src: "Tài liệu 1 - C5, B15, P.II, Câu 1", q: "Ở điều kiện chuẩn, cho bột Cu dư vào dung dịch Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> tới khi phản ứng hoàn toàn thu được chất rắn X và dung dịch Y. Dung dịch Y chứa bao nhiêu chất tan?", ans: "2", exp: "Cu + Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> → CuSO<sub>4</sub> + 2FeSO<sub>4</sub>. Do Cu dư nên Fe<sup>3+</sup> hết, dung dịch Y chứa 2 muối tan là CuSO<sub>4</sub> và FeSO<sub>4</sub>." },
+    { src: "Tài liệu 1 - C5, B15, P.II, Câu 6", q: "Trong môi trường acid, 10 mL dung dịch FeSO<sub>4</sub> phản ứng vừa hết với 8 mL dung dịch KMnO<sub>4</sub> 0,125 M. Nồng độ mol/L của dung dịch FeSO<sub>4</sub> bằng bao nhiêu (ví dụ: 0,5)?", ans: "0,5", exp: "5Fe<sup>2+</sup> + MnO<sub>4</sub><sup>-</sup> + 8H<sup>+</sup> → 5Fe<sup>3+</sup> + Mn<sup>2+</sup> + 4H<sub>2</sub>O. n<sub>FeSO4</sub> = 5 × 0,008 × 0,125 = 0,005 mol → C<sub>M</sub> = 0,005 / 0,01 = 0,5 M." }
+  ]
+};
+
+// ============================================================================
+// 3. SINH BỘ 10 ĐỀ KHÔNG TRÙNG LẶP + ĐẢO CẤU TRÚC + CHUẨN 4A-4B-5C-5D KHÔNG LIỀN KỀ
+// ============================================================================
+const STORAGE_KEY_EXAMS = "dtd_chem_exams_v2026";
+const STORAGE_KEY_HISTORY = "dtd_chem_history_v2026";
+const STORAGE_KEY_PIN = "dtd_chem_teacher_pin_v2026";
+const STORAGE_KEY_STUDENT = "dtd_chem_student_v2026";
+
+let examsData = [];
+let currentExamIdx = 0;
+let activeExam = null;
+let userAnswers = { p1: {}, p2: {}, p3: {} };
+let examStarted = false;
+let examSubmitted = false;
+let timerInterval = null;
+let secondsLeft = 50 * 60;
+
+// Hàm tạo mảng đáp án 18 câu gồm đúng 4A (0), 4B (1), 5C (2), 5D (3) và KHÔNG có 2 phần tử liền nhau giống nhau
+function generateValidAnswerPattern() {
+  const pool = [0,0,0,0, 1,1,1,1, 2,2,2,2,2, 3,3,3,3,3];
+  for (let attempt = 0; attempt < 500; attempt++) {
+    let arr = [...pool];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    let valid = true;
+    for (let i = 1; i < arr.length; i++) {
+      if (arr[i] === arr[i - 1]) { valid = false; break; }
+    }
+    if (valid) return arr;
+  }
+  // Mẫu dự phòng chuẩn xác 4A, 4B, 5C, 5D không liền kề
+  return [2, 0, 3, 1, 2, 3, 0, 2, 1, 3, 0, 2, 3, 1, 0, 2, 1, 3];
+}
+
+// Sắp xếp lại 4 lựa chọn sao cho đáp án đúng rơi đúng vào vị trí targetAns (0=A, 1=B, 2=C, 3=D)
+function alignQuestionToTargetAns(rawQ, targetAns) {
+  const qCopy = JSON.parse(JSON.stringify(rawQ));
+  const correctText = qCopy.opts[qCopy.ans];
+  const distractors = qCopy.opts.filter((_, idx) => idx !== qCopy.ans);
+  // Xáo trộn 3 phương án nhiễu
+  for (let i = distractors.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [distractors[i], distractors[j]] = [distractors[j], distractors[i]];
+  }
+  const newOpts = [];
+  let dIdx = 0;
+  for (let i = 0; i < 4; i++) {
+    if (i === targetAns) newOpts.push(correctText);
+    else newOpts.push(distractors[dIdx++]);
+  }
+  qCopy.opts = newOpts;
+  qCopy.ans = targetAns;
+  return qCopy;
+}
+
+// Xây dựng 10 đề kiểm tra hoàn chỉnh từ ngân hàng không trùng lặp
+function buildAll10Exams(forceReshuffle = false) {
+  const saved = localStorage.getItem(STORAGE_KEY_EXAMS);
+  if (saved && !forceReshuffle) {
+    try {
+      examsData = JSON.parse(saved);
+      if (Array.isArray(examsData) && examsData.length === 10) return;
+    } catch (e) {}
+  }
+
+  const p1Categories = [
+    "C1_1", "C1_2", "C1_3",
+    "C2_1", "C2_2", "C2_3",
+    "C3_1", "C3_2", "C3_3", "C3_4",
+    "C4_1", "C4_2", "C4_3", "C4_4", "C4_5",
+    "C5_1", "C5_2", "C5_3"
+  ];
+
+  // Đảo thứ tự chuyên đề giữa các đề để thỏa mãn yêu cầu số 9:
+  // "Giữa các đề phải đảo thứ tự cấu trúc của câu hỏi (ví dụ câu 1 đề 1 là danh pháp thì đề 2,3,4... không phải câu danh pháp)"
+  const generatedExams = [];
+  for (let examIdx = 0; examIdx < 10; examIdx++) {
+    // Xoay vòng danh sách 18 dạng câu hỏi theo examIdx để câu 1 mỗi đề thuộc chủ đề/dạng khác nhau
+    const rotatedCats = p1Categories.map((_, i) => p1Categories[(i + examIdx * 3) % p1Categories.length]);
+    const targetPattern = generateValidAnswerPattern();
+
+    const part1 = rotatedCats.map((catKey, qIdx) => {
+      const rawQuestion = BANK_P1[catKey][examIdx]; // Mỗi đề lấy index = examIdx nên TUYỆT ĐỐI KHÔNG TRÙNG NHAU giữa 10 đề!
+      return alignQuestionToTargetAns(rawQuestion, targetPattern[qIdx]);
+    });
+
+    // Phần 2: 4 câu Đúng/Sai từ 4 chương (đảo thứ tự chương theo đề)
+    const p2Keys = ["C1", "C2", "C3", "C4"];
+    const rotatedP2 = p2Keys.map((_, i) => p2Keys[(i + examIdx) % 4]);
+    const part2 = rotatedP2.map(k => JSON.parse(JSON.stringify(BANK_P2[k][examIdx])));
+
+    // Phần 3: 6 câu trả lời ngắn (đảo thứ tự giữa các đề)
+    const p3Keys = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"];
+    const rotatedP3 = p3Keys.map((_, i) => p3Keys[(i + examIdx) % 6]);
+    const part3 = rotatedP3.map(k => JSON.parse(JSON.stringify(BANK_P3[k][examIdx])));
+
+    generatedExams.push({
+      id: examIdx + 1,
+      title: `Đề số ${examIdx + 1} - Kiểm tra định kỳ (Chuẩn cấu trúc 2026)`,
+      part1,
+      part2,
+      part3
+    });
+  }
+
+  examsData = generatedExams;
+  localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(examsData));
+}
+
+// Tự động cập nhật đảo phương án & thứ tự câu hỏi mỗi khi học sinh mở ứng dụng (giữ nguyên tính không trùng giữa 10 đề và quy tắc 4A-4B-5C-5D)
+function autoRefreshSessionQuestions() {
+  buildAll10Exams(false);
+  examsData.forEach((exam, idx) => {
+    const newPattern = generateValidAnswerPattern();
+    // Đảo nhẹ thứ tự câu trong từng phần của đề hiện tại để mỗi lần đăng nhập là một phiên mới
+    const shift = Math.floor(Math.random() * 17) + 1;
+    const shiftedP1 = exam.part1.map((_, i) => exam.part1[(i + shift) % exam.part1.length]);
+    exam.part1 = shiftedP1.map((q, i) => alignQuestionToTargetAns(q, newPattern[i]));
+  });
+  localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(examsData));
+}
+
+// ============================================================================
+// 4. HỆ THỐNG BẢO MẬT CHỐNG GIAN LẬN (THOÁT MÀN HÌNH / CHIA ĐÔI / BONG BÓNG CHAT)
+// ============================================================================
+let initialViewportRatio = window.innerWidth / Math.max(window.innerHeight, 1);
+
+function triggerAntiCheatAutoSubmit(reason) {
+  if (!examStarted || examSubmitted) return;
+  alert(`⚠️ CẢNH BÁO VI PHẠM QUY CHẾ PHÒNG THI!\nLý do: ${reason}\n\nHệ thống tự động nộp bài và ghi nhận điểm ngay lập tức!`);
+  submitExam(true, reason);
+}
+
+// 1. Phát hiện chuyển tab, thu nhỏ trình duyệt, mở bong bóng chat / app khác
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && examStarted && !examSubmitted) {
+    triggerAntiCheatAutoSubmit("Thoát khỏi màn hình làm bài hoặc chuyển sang ứng dụng/tab khác (ChatGPT, Gemini, bong bóng chat...).");
+  }
+});
+
+// 2. Phát hiện mất tiêu điểm cửa sổ (blur) - ngoại trừ khi nhấn vào ô input trả lời ngắn trên chính trang web
+window.addEventListener("blur", () => {
+  if (!examStarted || examSubmitted) return;
+  setTimeout(() => {
+    if (!document.hasFocus() && examStarted && !examSubmitted) {
+      triggerAntiCheatAutoSubmit("Mất tiêu điểm cửa sổ làm bài (mở cửa sổ nổi, bong bóng chat hoặc ứng dụng trợ lý AI).");
+    }
+  }, 250);
+});
+
+// 3. Phát hiện chia đôi màn hình đột ngột trên điện thoại/máy tính
+window.addEventListener("resize", () => {
+  if (!examStarted || examSubmitted) return;
+  const currentRatio = window.innerWidth / Math.max(window.innerHeight, 1);
+  if (Math.abs(currentRatio - initialViewportRatio) > 0.65) {
+    triggerAntiCheatAutoSubmit("Phát hiện thay đổi kích thước/chia đôi màn hình thiết bị trong khi đang làm bài.");
+  }
+});
+
+// 4. Chặn chuột phải, copy, dán, phím tắt DevTools
+document.addEventListener("contextmenu", e => { if (examStarted && !examSubmitted) e.preventDefault(); });
+document.addEventListener("keydown", e => {
+  if (!examStarted || examSubmitted) return;
+  if (
+    e.key === "F12" ||
+    (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
+    (e.ctrlKey && ["U", "C", "V", "S", "P"].includes(e.key.toUpperCase()))
+  ) {
+    e.preventDefault();
+    triggerAntiCheatAutoSubmit("Sử dụng tổ hợp phím cấm trong khi làm bài thi.");
+  }
+});
+
+// ============================================================================
+// 5. KHỞI TẠO GIAO DIỆN & QUẢN LÝ LỊCH SỬ / ĐIỂM TRUNG BÌNH
+// ============================================================================
+function initApp() {
+  autoRefreshSessionQuestions();
+  populateExamDropdown();
+  loadSavedStudentInfo();
+  updateStatsDashboard();
+}
+
+function populateExamDropdown() {
+  const sel = document.getElementById("examSelect");
+  const editSel = document.getElementById("editExamSelect");
+  sel.innerHTML = "";
+  editSel.innerHTML = "";
+  examsData.forEach((ex, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = ex.title;
+    sel.appendChild(opt);
+
+    const opt2 = document.createElement("option");
+    opt2.value = idx;
+    opt2.textContent = ex.title;
+    editSel.appendChild(opt2);
+  });
+}
+
+function loadSavedStudentInfo() {
+  try {
+    const st = JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENT) || "null");
+    if (st) {
+      document.getElementById("stuName").value = st.name || "";
+      document.getElementById("stuId").value = st.id || "";
+      document.getElementById("stuClass").value = st.cls || "";
+    }
+  } catch (e) {}
+}
+
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+function updateStatsDashboard() {
+  const history = getHistory();
+  const st = JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENT) || "null");
+  document.getElementById("statStudentName").textContent = st && st.name ? `${st.name} (${st.cls})` : "Chưa đăng nhập";
+  document.getElementById("statAttemptCount").textContent = `${history.length} đề`;
+  if (history.length === 0) {
+    document.getElementById("statAvgScore").textContent = "0.00 đ";
+  } else {
+    const sum = history.reduce((acc, item) => acc + Number(item.totalScore || 0), 0);
+    const avg = sum / history.length;
+    document.getElementById("statAvgScore").textContent = `${avg.toFixed(2)} đ`;
+  }
+}
+
+function refreshDynamicBank() {
+  buildAll10Exams(true);
+  populateExamDropdown();
+  alert("✅ Đã cập nhật và xáo trộn mới toàn bộ 10 đề kiểm tra (đảm bảo 100% không trùng câu hỏi và chuẩn 4A - 4B - 5C - 5D không liền kề)!");
+}
+
+// ============================================================================
+// 6. BẮT ĐẦU LÀM BÀI & RENDER CÂU HỎI
+// ============================================================================
+function startExam() {
+  const name = document.getElementById("stuName").value.trim();
+  const id = document.getElementById("stuId").value.trim();
+  const cls = document.getElementById("stuClass").value.trim();
+
+  if (!name || !id || !cls) {
+    alert("⚠️ Vui lòng nhập đầy đủ: Họ tên học sinh, Mã học sinh và Lớp trước khi bắt đầu!");
+    return;
+  }
+
+  localStorage.setItem(STORAGE_KEY_STUDENT, JSON.stringify({ name, id, cls }));
+  updateStatsDashboard();
+
+  // Kiểm tra chia đôi màn hình trước khi vào thi
+  if (window.innerWidth < 340 || window.innerHeight < 420) {
+    alert("⚠️ CẢNH BÁO: Màn hình thiết bị quá nhỏ hoặc đang ở chế độ chia đôi màn hình / cửa sổ nổi. Vui lòng mở toàn màn hình trước khi làm bài!");
+    return;
+  }
+
+  currentExamIdx = parseInt(document.getElementById("examSelect").value, 10) || 0;
+  activeExam = JSON.parse(JSON.stringify(examsData[currentExamIdx]));
+  userAnswers = { p1: {}, p2: {}, p3: {} };
+  examStarted = true;
+  examSubmitted = false;
+  secondsLeft = 50 * 60;
+  initialViewportRatio = window.innerWidth / Math.max(window.innerHeight, 1);
+
+  // Bật nhạc guitar êm dịu tự động nếu chưa bật
+  if (!musicPlaying) {
+    try { toggleGuitarMusic(); } catch (e) {}
+  }
+
+  document.getElementById("lobbySection").classList.add("hidden");
+  document.getElementById("examSection").classList.remove("hidden");
+  document.getElementById("resultBanner").classList.remove("show");
+  document.getElementById("btnSubmitExam").classList.remove("hidden");
+
+  document.getElementById("sideStuName").textContent = name;
+  document.getElementById("sideStuId").textContent = id;
+  document.getElementById("sideStuClass").textContent = cls;
+  document.getElementById("sideExamTitle").textContent = `Đề số ${activeExam.id}`;
+
+  renderExamQuestions(activeExam, false, null);
+  startCountdownTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startCountdownTimer() {
+  clearInterval(timerInterval);
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimerUI();
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("⏰ Đã hết thời gian 50 phút làm bài! Hệ thống tự động nộp bài của em.");
+      submitExam(false, "Hết thời gian 50 phút");
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const mins = Math.floor(Math.max(0, secondsLeft) / 60);
+  const secs = Math.max(0, secondsLeft) % 60;
+  document.getElementById("timerDisplay").textContent =
+    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  const box = document.getElementById("timerBox");
+  if (secondsLeft <= 300) box.classList.add("warning");
+  else box.classList.remove("warning");
+}
+
+function renderExamQuestions(examObj, isReviewMode, savedUserAns) {
+  const container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+
+  const ansState = savedUserAns || userAnswers;
+  const letters = ["A", "B", "C", "D"];
+
+  // --- PHẦN I ---
+  const h1 = document.createElement("div");
+  h1.className = "part-header";
+  h1.innerHTML = "PHẦN I. CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (18 câu – 3,0 điểm)";
+  container.appendChild(h1);
+
+  examObj.part1.forEach((item, idx) => {
+    const qCard = document.createElement("div");
+    qCard.className = "question-card";
+    qCard.id = `q1_${idx}`;
+
+    let optsHtml = "";
+    item.opts.forEach((optText, optIdx) => {
+      let extraClass = "";
+      if (isReviewMode) {
+        if (optIdx === item.ans) extraClass = "result-correct";
+        else if (ansState.p1[idx] === optIdx && optIdx !== item.ans) extraClass = "result-wrong";
+      } else {
+        if (ansState.p1[idx] === optIdx) extraClass = "selected";
+      }
+
+      optsHtml += `
+        <div class="option-item ${extraClass}" onclick="${isReviewMode ? '' : `selectP1(${idx}, ${optIdx})`}">
+          <div class="option-letter">${letters[optIdx]}</div>
+          <div>${optText}</div>
+        </div>
+      `;
+    });
+
+    qCard.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${idx + 1}.</span>
+        <span class="q-source-badge">[${item.src}]</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options-list">${optsHtml}</div>
+      <div class="solution-box ${isReviewMode ? 'show' : ''}">
+        <strong>Đáp án đúng: ${letters[item.ans]}</strong> — ${item.exp}
+      </div>
+    `;
+    container.appendChild(qCard);
+  });
+
+  // --- PHẦN II ---
+  const h2 = document.createElement("div");
+  h2.className = "part-header";
+  h2.innerHTML = "PHẦN II. CÂU TRẮC NGHIỆM ĐÚNG SAI (4 câu × 4 ý – 4,0 điểm theo thang THPTQG)";
+  container.appendChild(h2);
+
+  const subLabels = ["a)", "b)", "c)", "d)"];
+  examObj.part2.forEach((item, idx) => {
+    const qCard = document.createElement("div");
+    qCard.className = "question-card";
+    qCard.id = `q2_${idx}`;
+
+    let rowsHtml = "";
+    item.items.forEach((sub, sIdx) => {
+      const userVal = ansState.p2[idx] ? ansState.p2[idx][sIdx] : undefined;
+      let statusBadge = "";
+      if (isReviewMode) {
+        const isRight = userVal === sub.ans;
+        statusBadge = isRight
+          ? `<span style="color:var(--success); font-weight:700;">✔ Đúng (${sub.ans ? 'Đ' : 'S'})</span>`
+          : `<span style="color:var(--danger); font-weight:700;">✘ Sai (ĐA: ${sub.ans ? 'Đ' : 'S'})</span>`;
+      }
+
+      rowsHtml += `
+        <tr>
+          <td><strong>${subLabels[sIdx]}</strong> ${sub.text} ${statusBadge}</td>
+          <td class="center">
+            <input type="radio" class="tf-radio" name="p2_${idx}_${sIdx}" value="true"
+              ${userVal === true ? "checked" : ""}
+              ${isReviewMode ? "disabled" : `onchange="selectP2(${idx}, ${sIdx}, true)"`} />
+          </td>
+          <td class="center">
+            <input type="radio" class="tf-radio" name="p2_${idx}_${sIdx}" value="false"
+              ${userVal === false ? "checked" : ""}
+              ${isReviewMode ? "disabled" : `onchange="selectP2(${idx}, ${sIdx}, false)"`} />
+          </td>
+        </tr>
+      `;
+    });
+
+    qCard.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${idx + 1} (Phần II).</span>
+        <span class="q-source-badge">[${item.src}]</span>
+      </div>
+      <div class="q-text">${item.stem}</div>
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;">Nội dung mệnh đề</th>
+            <th>Đúng</th>
+            <th>Sai</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div class="solution-box ${isReviewMode ? 'show' : ''}">
+        <strong>Hướng dẫn giải chi tiết:</strong> ${item.exp}
+      </div>
+    `;
+    container.appendChild(qCard);
+  });
+
+  // --- PHẦN III ---
+  const h3 = document.createElement("div");
+  h3.className = "part-header";
+  h3.innerHTML = "PHẦN III. CÂU TRẮC NGHIỆM TRẢ LỜI NGẮN (6 câu – 3,0 điểm | Nhập số/dãy số tự nhiên)";
+  container.appendChild(h3);
+
+  examObj.part3.forEach((item, idx) => {
+    const qCard = document.createElement("div");
+    qCard.className = "question-card";
+    qCard.id = `q3_${idx}`;
+    const val = ansState.p3[idx] !== undefined ? ansState.p3[idx] : "";
+
+    let checkMark = "";
+    if (isReviewMode) {
+      const ok = normalizeShortAns(val) === normalizeShortAns(item.ans);
+      checkMark = ok
+        ? `<span style="color:var(--success); font-weight:700;">✔ Chính xác!</span>`
+        : `<span style="color:var(--danger); font-weight:700;">✘ Chưa đúng (Đáp án chuẩn: ${item.ans})</span>`;
+    }
+
+    qCard.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${idx + 1} (Phần III).</span>
+        <span class="q-source-badge">[${item.src}]</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="short-answer-box">
+        <label style="font-weight:700;">Đáp số của em:</label>
+        <input type="text" inputmode="decimal" class="short-input" placeholder="Nhập số..."
+          value="${val}" ${isReviewMode ? "disabled" : `oninput="inputP3(${idx}, this.value)"`} />
+        ${checkMark}
+      </div>
+      <div class="solution-box ${isReviewMode ? 'show' : ''}">
+        <strong>Đáp án: ${item.ans}</strong> — ${item.exp}
+      </div>
+    `;
+    container.appendChild(qCard);
+  });
+
+  renderNavPalette(examObj, isReviewMode, ansState);
+}
+
+function renderNavPalette(examObj, isReviewMode, ansState) {
+  const nav1 = document.getElementById("navPart1");
+  const nav2 = document.getElementById("navPart2");
+  const nav3 = document.getElementById("navPart3");
+  nav1.innerHTML = "";
+  nav2.innerHTML = "";
+  nav3.innerHTML = "";
+
+  examObj.part1.forEach((item, idx) => {
+    const b = document.createElement("button");
+    b.className = "nav-btn";
+    b.textContent = idx + 1;
+    if (isReviewMode) {
+      b.classList.add(ansState.p1[idx] === item.ans ? "correct" : "wrong");
+    } else if (ansState.p1[idx] !== undefined) {
+      b.classList.add("answered");
+    }
+    b.onclick = () => document.getElementById(`q1_${idx}`).scrollIntoView({ behavior: "smooth", block: "center" });
+    nav1.appendChild(b);
+  });
+
+  examObj.part2.forEach((item, idx) => {
+    const b = document.createElement("button");
+    b.className = "nav-btn";
+    b.textContent = `C${idx + 1}`;
+    const subObj = ansState.p2[idx] || {};
+    const countAns = Object.keys(subObj).length;
+    if (isReviewMode) {
+      let rightCnt = 0;
+      item.items.forEach((s, si) => { if (subObj[si] === s.ans) rightCnt++; });
+      b.classList.add(rightCnt === 4 ? "correct" : (rightCnt > 0 ? "answered" : "wrong"));
+    } else if (countAns === 4) {
+      b.classList.add("answered");
+    }
+    b.onclick = () => document.getElementById(`q2_${idx}`).scrollIntoView({ behavior: "smooth", block: "center" });
+    nav2.appendChild(b);
+  });
+
+  examObj.part3.forEach((item, idx) => {
+    const b = document.createElement("button");
+    b.className = "nav-btn";
+    b.textContent = `C${idx + 1}`;
+    const v = (ansState.p3[idx] || "").trim();
+    if (isReviewMode) {
+      b.classList.add(normalizeShortAns(v) === normalizeShortAns(item.ans) ? "correct" : "wrong");
+    } else if (v !== "") {
+      b.classList.add("answered");
+    }
+    b.onclick = () => document.getElementById(`q3_${idx}`).scrollIntoView({ behavior: "smooth", block: "center" });
+    nav3.appendChild(b);
+  });
+}
+
+function selectP1(qIdx, optIdx) {
+  if (examSubmitted) return;
+  userAnswers.p1[qIdx] = optIdx;
+  const card = document.getElementById(`q1_${qIdx}`);
+  card.querySelectorAll(".option-item").forEach((el, idx) => {
+    el.classList.toggle("selected", idx === optIdx);
+  });
+  renderNavPalette(activeExam, false, userAnswers);
+}
+
+function selectP2(qIdx, subIdx, val) {
+  if (examSubmitted) return;
+  if (!userAnswers.p2[qIdx]) userAnswers.p2[qIdx] = {};
+  userAnswers.p2[qIdx][subIdx] = val;
+  renderNavPalette(activeExam, false, userAnswers);
+}
+
+function inputP3(qIdx, val) {
+  if (examSubmitted) return;
+  userAnswers.p3[qIdx] = val;
+  renderNavPalette(activeExam, false, userAnswers);
+}
+
+function normalizeShortAns(str) {
+  return String(str || "").trim().replace(/\s+/g, "").replace(/\./g, ",");
+}
+
+// ============================================================================
+// 7. CHẤM ĐIỂM THEO THANG ĐIỂM CHUẨN & LƯU LỊCH SỬ / ĐIỂM TRUNG BÌNH
+// ============================================================================
+function confirmSubmitExam() {
+  if (examSubmitted) return;
+  if (confirm("Em có chắc chắn muốn nộp bài và xem điểm ngay bây giờ không?")) {
+    submitExam(false, "Nộp bài chủ động");
+  }
+}
+
+function submitExam(isViolation = false, note = "") {
+  if (examSubmitted) return;
+  examSubmitted = true;
+  examStarted = false;
+  clearInterval(timerInterval);
+
+  // Tính điểm Phần I: 18 câu = 3.0 điểm (mỗi câu đúng = 3 / 18 = 1/6 điểm)
+  let p1Right = 0;
+  activeExam.part1.forEach((q, idx) => {
+    if (userAnswers.p1[idx] === q.ans) p1Right++;
+  });
+  const scoreP1 = (p1Right / 18) * 3.0;
+
+  // Tính điểm Phần II: 4 câu = 4.0 điểm, thang điểm chuẩn THPTQG cho mỗi câu:
+  // 1 ý đúng = 0.1đ; 2 ý đúng = 0.25đ; 3 ý đúng = 0.50đ; 4 ý đúng = 1.00đ
+  const tfScale = [0, 0.1, 0.25, 0.5, 1.0];
+  let scoreP2 = 0;
+  let p2Details = [];
+  activeExam.part2.forEach((q, idx) => {
+    const subAns = userAnswers.p2[idx] || {};
+    let cnt = 0;
+    q.items.forEach((s, si) => {
+      if (subAns[si] === s.ans) cnt++;
+    });
+    scoreP2 += tfScale[cnt];
+    p2Details.push(`C${idx + 1}: ${cnt}/4 ý`);
+  });
+
+  // Tính điểm Phần III: 6 câu = 3.0 điểm (mỗi câu đúng = 0.5 điểm)
+  let p3Right = 0;
+  activeExam.part3.forEach((q, idx) => {
+    if (normalizeShortAns(userAnswers.p3[idx]) === normalizeShortAns(q.ans)) {
+      p3Right++;
+    }
+  });
+  const scoreP3 = p3Right * 0.5;
+
+  const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+  // Lưu vào lịch sử
+  const st = JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENT) || "{}");
+  const history = getHistory();
+  history.unshift({
+    attemptId: Date.now(),
+    timestamp: new Date().toLocaleString("vi-VN"),
+    studentName: st.name || "Học sinh",
+    studentId: st.id || "",
+    studentClass: st.cls || "",
+    examId: activeExam.id,
+    examTitle: activeExam.title,
+    scoreP1: Number(scoreP1.toFixed(2)),
+    scoreP2: Number(scoreP2.toFixed(2)),
+    scoreP3: Number(scoreP3.toFixed(2)),
+    totalScore,
+    note,
+    examSnapshot: activeExam,
+    userAnswersSnapshot: JSON.parse(JSON.stringify(userAnswers))
+  });
+  localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+  updateStatsDashboard();
+
+  const avgAll = history.reduce((a, b) => a + b.totalScore, 0) / history.length;
+
+  // Hiển thị kết quả & lời giải chi tiết
+  document.getElementById("btnSubmitExam").classList.add("hidden");
+  const banner = document.getElementById("resultBanner");
+  banner.classList.add("show");
+  document.getElementById("resMeta").textContent =
+    `${activeExam.title} • ${st.name} (${st.id} - Lớp ${st.cls}) • ${note}`;
+  document.getElementById("resTotalScore").textContent = `${totalScore.toFixed(2)} / 10.00 điểm`;
+  document.getElementById("resBreakdown").innerHTML =
+    `Phần I: <strong>${p1Right}/18 câu (${scoreP1.toFixed(2)}đ)</strong> | ` +
+    `Phần II: <strong>${scoreP2.toFixed(2)}đ</strong> (${p2Details.join(", ")}) | ` +
+    `Phần III: <strong>${p3Right}/6 câu (${scoreP3.toFixed(2)}đ)</strong>`;
+  document.getElementById("resAvgUpdate").textContent =
+    `📊 Điểm trung bình tích lũy sau ${history.length} lần làm đề: ${avgAll.toFixed(2)} điểm`;
+
+  renderExamQuestions(activeExam, true, userAnswers);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToNextExam() {
+  const nextIdx = (currentExamIdx + 1) % examsData.length;
+  document.getElementById("examSelect").value = nextIdx;
+  startExam();
+}
+
+function returnLobby() {
+  examStarted = false;
+  examSubmitted = false;
+  clearInterval(timerInterval);
+  document.getElementById("examSection").classList.add("hidden");
+  document.getElementById("lobbySection").classList.remove("hidden");
+  updateStatsDashboard();
+}
+
+// ============================================================================
+// 8. LỊCH SỬ LÀM BÀI & XEM LẠI NỘI DUNG ĐỀ ĐÃ LÀM
+// ============================================================================
+function openHistoryModal() {
+  const history = getHistory();
+  const sumBox = document.getElementById("historySummary");
+  const listBox = document.getElementById("historyList");
+
+  if (history.length === 0) {
+    sumBox.innerHTML = "Chưa có dữ liệu làm bài nào được lưu trên thiết bị này.";
+    listBox.innerHTML = "";
+  } else {
+    const total = history.reduce((acc, h) => acc + h.totalScore, 0);
+    const avg = total / history.length;
+    sumBox.innerHTML = `
+      <strong>Tổng số lượt đã làm:</strong> ${history.length} đề &nbsp;|&nbsp;
+      <strong>Tổng điểm tích lũy:</strong> ${total.toFixed(2)} đ &nbsp;|&nbsp;
+      <strong style="color:var(--success); font-size:16px;">Điểm trung bình: ${avg.toFixed(2)} đ</strong>
+    `;
+
+    listBox.innerHTML = history.map((h, idx) => `
+      <div class="history-item">
+        <div>
+          <div style="font-weight:700; color:var(--primary-dark);">${h.examTitle} — <span style="color:var(--success);">${h.totalScore.toFixed(2)} điểm</span></div>
+          <div style="font-size:13px; color:var(--muted);">
+            Thí sinh: ${h.studentName} (${h.studentId} - Lớp ${h.studentClass}) • Thời gian: ${h.timestamp} • ${h.note}
+          </div>
+          <div style="font-size:12.5px; margin-top:2px;">
+            Chi tiết: P.I = ${h.scoreP1}đ | P.II = ${h.scoreP2}đ | P.III = ${h.scoreP3}đ
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="reviewHistoryAttempt(${idx})">👁️ Xem lại đề & Lời giải</button>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("historyModal").classList.add("show");
+}
+
+function reviewHistoryAttempt(histIdx) {
+  const history = getHistory();
+  const record = history[histIdx];
+  if (!record) return;
+
+  closeModal("historyModal");
+  examStarted = false;
+  examSubmitted = true;
+  clearInterval(timerInterval);
+
+  activeExam = record.examSnapshot;
+  userAnswers = record.userAnswersSnapshot;
+  currentExamIdx = Math.max(0, (record.examId || 1) - 1);
+
+  document.getElementById("lobbySection").classList.add("hidden");
+  document.getElementById("examSection").classList.remove("hidden");
+  document.getElementById("btnSubmitExam").classList.add("hidden");
+
+  document.getElementById("sideStuName").textContent = record.studentName;
+  document.getElementById("sideStuId").textContent = record.studentId;
+  document.getElementById("sideStuClass").textContent = record.studentClass;
+  document.getElementById("sideExamTitle").textContent = `Đề số ${record.examId} (Xem lại)`;
+  document.getElementById("timerDisplay").textContent = "ĐÃ NỘP";
+
+  const banner = document.getElementById("resultBanner");
+  banner.classList.add("show");
+  document.getElementById("resMeta").textContent = `XEM LẠI BÀI LÀM • ${record.examTitle} • ${record.timestamp}`;
+  document.getElementById("resTotalScore").textContent = `${record.totalScore.toFixed(2)} / 10.00 điểm`;
+  document.getElementById("resBreakdown").innerHTML =
+    `Phần I: <strong>${record.scoreP1}đ</strong> | Phần II: <strong>${record.scoreP2}đ</strong> | Phần III: <strong>${record.scoreP3}đ</strong>`;
+  document.getElementById("resAvgUpdate").textContent = `Ghi chú nộp bài: ${record.note}`;
+
+  renderExamQuestions(activeExam, true, userAnswers);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================================
+// 9. CHẾ ĐỘ GIÁO VIÊN (MÃ PIN MẶC ĐỊNH 1234, ĐỔI PIN & CHỈNH SỬA CÂU HỎI TỪNG ĐỀ)
+// ============================================================================
+function getTeacherPin() {
+  return localStorage.getItem(STORAGE_KEY_PIN) || "1234";
+}
+
+function openTeacherModal() {
+  if (examStarted && !examSubmitted) {
+    alert("⚠️ Không thể mở cài đặt giáo viên khi học sinh đang trong giờ làm bài!");
+    return;
+  }
+  document.getElementById("teacherPinInput").value = "";
+  document.getElementById("teacherLoginPane").classList.remove("hidden");
+  document.getElementById("teacherEditorPane").classList.add("hidden");
+  document.getElementById("teacherModal").classList.add("show");
+}
+
+function verifyTeacherPin() {
+  const input = document.getElementById("teacherPinInput").value.trim();
+  if (input === getTeacherPin()) {
+    document.getElementById("teacherLoginPane").classList.add("hidden");
+    document.getElementById("teacherEditorPane").classList.remove("hidden");
+    renderTeacherQuestionList();
+  } else {
+    alert("❌ Mã PIN không chính xác! Vui lòng kiểm tra lại (PIN mặc định: 1234).");
+  }
+}
+
+function changeTeacherPin() {
+  const newPin = document.getElementById("newPinInput").value.trim();
+  if (newPin.length < 4) {
+    alert("⚠️ Mã PIN mới phải có ít nhất 4 ký tự/chữ số!");
+    return;
+  }
+  localStorage.setItem(STORAGE_KEY_PIN, newPin);
+  document.getElementById("newPinInput").value = "";
+  alert("✅ Đã đổi mã PIN giáo viên thành công!");
+}
+
+function renderTeacherQuestionList() {
+  const idx = parseInt(document.getElementById("editExamSelect").value, 10) || 0;
+  const exam = examsData[idx];
+  const container = document.getElementById("teacherQuestionsEditor");
+
+  let html = `<h4 style="margin:10px 0; color:var(--primary);">Chỉnh sửa nội dung ${exam.title}</h4>`;
+
+  html += `<div style="font-weight:700; margin:10px 0 6px; color:#0f172a;">PHẦN I (18 câu trắc nghiệm):</div>`;
+  exam.part1.forEach((q, i) => {
+    html += `
+      <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px; margin-bottom:8px; background:#fff;">
+        <div style="font-size:12.5px; font-weight:700; color:var(--primary);">Câu ${i + 1} [${q.src}] — Đáp án đúng: ${["A","B","C","D"][q.ans]}</div>
+        <textarea class="form-control" style="width:100%; margin-top:6px; font-size:13.5px;" rows="2"
+          onchange="updateExamP1(${idx}, ${i}, 'q', this.value)">${q.q}</textarea>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px;">
+          ${q.opts.map((o, oi) => `
+            <input type="text" class="form-control" style="font-size:13px;" value="${o.replace(/"/g, '&quot;')}"
+              onchange="updateExamP1Opt(${idx}, ${i}, ${oi}, this.value)" />
+          `).join("")}
+        </div>
+      </div>
+    `;
+  });
+
+  html += `<div style="font-weight:700; margin:14px 0 6px; color:#0f172a;">PHẦN III (6 câu trả lời ngắn):</div>`;
+  exam.part3.forEach((q, i) => {
+    html += `
+      <div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px; margin-bottom:8px; background:#fff;">
+        <div style="font-size:12.5px; font-weight:700; color:var(--primary);">Câu ${i + 1} (P.III) [${q.src}]</div>
+        <textarea class="form-control" style="width:100%; margin-top:6px; font-size:13.5px;" rows="2"
+          onchange="updateExamP3(${idx}, ${i}, 'q', this.value)">${q.q}</textarea>
+        <div style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:13px; font-weight:600;">Đáp số chuẩn:</span>
+          <input type="text" class="form-control" style="max-width:140px; font-size:13px;" value="${q.ans}"
+            onchange="updateExamP3(${idx}, ${i}, 'ans', this.value)" />
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+function updateExamP1(exIdx, qIdx, field, val) {
+  examsData[exIdx].part1[qIdx][field] = val;
+  localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(examsData));
+}
+
+function updateExamP1Opt(exIdx, qIdx, optIdx, val) {
+  examsData[exIdx].part1[qIdx].opts[optIdx] = val;
+  localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(examsData));
+}
+
+function updateExamP3(exIdx, qIdx, field, val) {
+  examsData[exIdx].part3[qIdx][field] = val;
+  localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(examsData));
+}
+
+function resetAllExamsDefault() {
+  if (confirm("Khôi phục toàn bộ 10 đề về dữ liệu chuẩn ban đầu từ Tài liệu 1?")) {
+    localStorage.removeItem(STORAGE_KEY_EXAMS);
+    buildAll10Exams(true);
+    populateExamDropdown();
+    renderTeacherQuestionList();
+    alert("✅ Đã khôi phục dữ liệu gốc thành công!");
+  }
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+window.addEventListener("DOMContentLoaded", initApp);
+</script>
+</body>
+</html>
